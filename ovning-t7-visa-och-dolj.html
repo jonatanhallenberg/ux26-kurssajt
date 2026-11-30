@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Övning T7 · Visa och dölj – Frontend UX26</title>
+    <style>
+:root{--bg:#f6f4ef;--kort:#fff;--text:#1f2933;--dov:#5b6673;--linje:#d9d4c7;--ram:#2f5d8a;
+--gron:#1f7a4d;--gron-bg:#e3f4ea;--bla:#2f5d8a;--bla-bg:#e4eef8;--rod:#b23a3a;--rod-bg:#f9e5e5;--svart:#222;--svart-bg:#e8e8e8}
+*{box-sizing:border-box}body{margin:0;padding:24px 16px 64px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:var(--bg)}
+main{max-width:760px;margin:0 auto}h1{font-size:1.8rem;margin:0 0 4px}h2{font-size:1.35rem;margin:36px 0 8px;padding-top:12px;border-top:1px solid var(--linje)}h3{font-size:1.1rem;margin:20px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:26px}li{margin:4px 0}img{max-width:100%;height:auto;border:1px solid var(--linje);border-radius:8px;display:block;margin:8px 0 14px}
+img[src*="mobil"]{max-width:300px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;padding:1px 5px;border-radius:4px;background:#eeeae0}
+pre{position:relative;margin:8px 0 14px;padding:12px 14px;border-radius:8px;background:#1f2933;color:#f3f1ea;overflow:auto;font-size:.9rem;line-height:1.45}pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre button{position:absolute;top:6px;right:6px;font:inherit;font-size:.75rem;padding:3px 8px;border:1px solid #889;border-radius:6px;background:#2f3a46;color:#eee;cursor:pointer}pre button:hover{background:#3d4a58}
+blockquote{margin:0 0 12px;padding:8px 14px;border-left:4px solid var(--linje);background:var(--kort);border-radius:0 8px 8px 0;color:var(--dov)}
+table{border-collapse:collapse;margin:0 0 14px;width:100%}th,td{border:1px solid var(--linje);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--kort)}
+hr{border:0;border-top:1px solid var(--linje);margin:24px 0}
+details{margin:0 0 10px;border:1px solid var(--linje);border-radius:10px;background:var(--kort)}details>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;border-radius:10px}
+details>summary::-webkit-details-marker{display:none}details>summary::before{content:"▸";display:inline-block;width:1em;color:var(--dov)}details[open]>summary::before{content:"▾"}
+details>.inner{padding:4px 16px 8px;border-top:1px solid var(--linje)}
+details.gron>summary{background:var(--gron-bg);color:var(--gron)}details.bla>summary{background:var(--bla-bg);color:var(--bla)}details.rod>summary{background:var(--rod-bg);color:var(--rod)}details.svart>summary{background:var(--svart-bg);color:var(--svart)}
+.meta{color:var(--dov);margin:0 0 18px}.klar{padding:10px 14px;margin:14px 0 0;border-radius:8px;background:var(--kort);border:1px dashed var(--linje)}
+.valj{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;margin:0 0 18px;background:var(--kort);border:1px solid var(--linje);border-radius:10px}
+.valj span{color:var(--dov);margin-right:4px}.valj button{font:inherit;font-size:.9rem;padding:5px 12px;border:1px solid var(--linje);border-radius:999px;background:var(--bg);cursor:pointer}
+.valj button.aktiv{border-color:var(--ram);background:#eaf1f8;font-weight:600}
+nav.topp{font-size:.9rem;color:var(--dov);margin:0 0 14px}nav.topp a{color:var(--ram)}
+footer{margin-top:40px;color:var(--dov);font-size:.9rem;text-align:center}
+</style>
+  </head>
+  <body>
+    <main>
+      <nav class="topp"><a href="index.html">← Alla övningar</a></nav>
+<h1>Övning T7 · Visa och dölj</h1>
+<p class="meta">Tisdag 1/12 · Förmiddag · Vecka 49 · Kursmål F6, KUN5 · ca 35 min</p><div class="valj"><span>Visa nivå:</span><button type="button" data-niva="gron">🟢 Grön</button><button type="button" data-niva="bla">🔵 Blå</button><button type="button" data-niva="rod">🔴 Röd</button><button type="button" data-niva="alla">Alla</button><button type="button" data-niva="inga">Fäll ihop</button></div>
+<p><strong>Läs så här:</strong> Välj en nivå per etapp: 🟢 Grön ger dig varje steg, 🔵 Blå säger vad som behövs men inte koden, 🔴 Röd ger bara kravet. Etapperna är desamma på alla nivåer, så du kan byta nivå mellan etapperna (och mitt i om du fastnar). Varje etapp slutar med <em>Så vet du att etappen är klar</em>: kontrollera den innan du går vidare. Längst ner finns <em>Vanliga fel</em> och, om du vill ha mer, ⚫ Svart.</p>
+<p><strong>Du bygger:</strong> pannkaksreceptet får två knappar. <em>Visa ingredienser</em> visar och döljer den gula rutan med ingredienserna, så att den som lagar mat kan fälla ihop listan. <em>Stor text</em> gör all text på sidan större, för den som läser receptet på avstånd från spisen. Du börjar med en tom skriptfil och gör samma tre steg som i demon: <strong>hitta</strong> elementet, <strong>lyssna</strong> efter klick, <strong>ändra</strong> en klass.</p>
+<img src="bilder/t7-slutbild.png" alt="Slutbild: receptkortet med knappen Stor text överst, rubriken Pannkakor, bilden, knappen Visa ingredienser och den gula rutan med ingredienserna under, efter ett klick på Visa ingredienser" />
+<p>Bilden visar sidan efter ett klick på <em>Visa ingredienser</em>. När sidan just har laddats syns knappen men inte den gula rutan.</p>
+<p><strong>Du behöver:</strong> mappen <code>ovningar</code> öppen i VS Code, Live Server och Chrome. Mappen <code>t7-start</code>: startfilerna ligger i Learnpoint, i övningens kursdel. Det är receptet från Övning T5, färdigt. Klipp 9 och 10 sedda, gärna Övning M1 och M2 gjorda.</p>
+<hr />
+<h2>Etapp 1 · Skriptet</h2>
+<p><em>Varför:</em> varje gång du lägger till JavaScript på en sida börjar du likadant: en egen fil, länkad sist i <code>body</code>, och en rad som visar att den körs.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>Packa upp startfilerna från Learnpoint och dra mappen <code>t7-start</code> till <strong>OVNINGAR</strong> i filpanelen i VS Code.</li><li>Högerklicka på mappen <code>t7-start</code> och välj <strong>New File…</strong>. Skriv <code>script.js</code> och tryck Enter. Skriv i den tomma filen:</li></ol>
+<pre><code class="lang-js">// Receptets skript
+console.log("Receptet är igång");</code></pre>
+<ol start="3"><li>Spara. Öppna <code>recipe.html</code>. Klicka sist på rad 38, efter <code>&lt;/main&gt;</code>, tryck Enter och skriv:</li></ol>
+<pre><code class="lang-html">&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
+<ol start="4"><li>Spara. Sist i filen står nu:</li></ol>
+<pre><code class="lang-html">    &lt;/main&gt;
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ol start="5"><li>Högerklicka på <code>recipe.html</code> och välj <strong>Open with Live Server</strong>. Öppna Console med Cmd+Option+J (Mac) eller Ctrl+Shift+J (Windows).</li></ol>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<ol><li>En ny fil <code>script.js</code> i <code>t7-start</code>, med en kommentar och en rad med <code>console.log()</code> som skriver <em>Receptet är igång</em>.</li><li>Ett <code>script</code>-element med <code>src</code> i <code>recipe.html</code>, sist i <code>body</code>, på raden före <code>&lt;/body&gt;</code>.</li><li>Öppna sidan med Live Server och öppna Console.</li></ol>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p><code>recipe.html</code> länkar en egen <code>script.js</code> sist i <code>body</code>, och skriptet skriver <em>Receptet är igång</em> i Console.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Console visar <code>Receptet är igång</code> med <code>script.js:2</code> längst till höger. Inget är rött.</div>
+<h2>Etapp 2 · Knappen, och hitta den</h2>
+<p><em>Varför:</em> skriptet kan bara ändra det det har hittat, så du kontrollerar i Console att det har hittat rätt innan du går vidare.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>I <code>recipe.html</code>: rad 12 är bilden, <code>&lt;img src="pancakes.jpg" … /&gt;</code>. Klicka sist på den raden, tryck Enter och skriv:</li></ol>
+<pre><code class="lang-html">&lt;button class="ingredients-button"&gt;Visa ingredienser&lt;/button&gt;</code></pre>
+<p>Spara. Knappen syns mellan bilden och den gula rutan.</p>
+<ol start="2"><li>I <code>script.js</code>, sist i filen efter en tom rad, skriv:</li></ol>
+<pre><code class="lang-js">// Knappen som visar och döljer ingredienserna
+const ingredientsButton = document.querySelector(".ingredients-button");
+const ingredients = document.querySelector(".ingredients");
+
+console.log(ingredientsButton);
+console.log(ingredients);</code></pre>
+<ol start="3"><li>Spara. Console visar <code>&lt;button class="ingredients-button"&gt;Visa ingredienser&lt;/button&gt;</code> och, på raden under, <code>&lt;section class="ingredients"&gt;</code> med en liten pil framför. Håll pekaren över raderna: knappen och den gula rutan markeras på sidan.</li></ol>
+<p>Klassen <code>ingredients</code> fanns redan: det är den som ger rutan dess gula färg. Nu använder skriptet samma klass för att hitta rutan.</p>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<ol><li>En <code>button</code> med klassen <code>ingredients-button</code> och texten <em>Visa ingredienser</em>, direkt efter bilden i <code>recipe.html</code>.</li><li>I <code>script.js</code>: hitta knappen och rutan med <code>document.querySelector()</code> och klassernas namn, och spara dem i variablerna <code>ingredientsButton</code> och <code>ingredients</code>. Skriv ut båda i Console.</li></ol>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>En knapp <em>Visa ingredienser</em> under bilden. Skriptet har hittat knappen och ingrediensrutan och visar dem i Console.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Console visar knappen och rutan, inte <code>null</code>. När du håller pekaren över raderna i Console markeras rätt element på sidan.</div>
+<h2>Etapp 3 · Lyssna efter klicket</h2>
+<p><em>Varför:</em> innan klicket får ändra något kontrollerar du att skriptet hör det.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>I <code>script.js</code>: ta bort de två raderna med <code>console.log(ingredientsButton);</code> och <code>console.log(ingredients);</code>. Skriv i stället:</li></ol>
+<pre><code class="lang-js">ingredientsButton.addEventListener("click", function () {
+  console.log("Klick");
+});</code></pre>
+<ol start="2"><li>Spara. Klicka på <em>Visa ingredienser</em> några gånger. Console visar <code>Klick</code>, med en siffra framför som räknar upp.</li></ol>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Ta bort utskrifterna från etapp 2. Lyssna efter <code>"click"</code> på knappen med <code>addEventListener</code> och en funktion, <code>function () { … }</code>, som skriver <em>Klick</em> i Console.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Varje klick på <em>Visa ingredienser</em> syns i Console.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Varje klick ger <code>Klick</code> i Console, eller räknar upp siffran framför det.</div>
+<h2>Etapp 4 · Klassen som döljer</h2>
+<p><em>Varför:</em> JavaScript slår bara av och på en klass; det är CSS som bestämmer hur det ser ut.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>Sist i <code>style.css</code>, efter en tom rad, skriv:</li></ol>
+<pre><code class="lang-css">/* Klasserna som JavaScript sätter på och tar bort */
+.hidden {
+  display: none;
+}</code></pre>
+<ol start="2"><li>I <code>recipe.html</code>: ge rutan klassen <code>hidden</code> också, så att den är dold när sidan laddas. Raden <code>&lt;section class="ingredients"&gt;</code> blir:</li></ol>
+<pre><code class="lang-html">&lt;section class="ingredients hidden"&gt;</code></pre>
+<ol start="3"><li>Spara båda filerna. Den gula rutan syns inte längre.</li><li>I <code>script.js</code>: byt <code>console.log("Klick");</code> mot</li></ol>
+<pre><code class="lang-js">ingredients.classList.toggle("hidden");</code></pre>
+<p>så att skriptet ser ut så här:</p>
+<pre><code class="lang-js">// Receptets skript
+console.log("Receptet är igång");
+
+// Knappen som visar och döljer ingredienserna
+const ingredientsButton = document.querySelector(".ingredients-button");
+const ingredients = document.querySelector(".ingredients");
+
+ingredientsButton.addEventListener("click", function () {
+  ingredients.classList.toggle("hidden");
+});</code></pre>
+<ol start="5"><li>Spara. Klicka på <em>Visa ingredienser</em>: rutan syns. Klicka igen: den försvinner.</li><li>Inspektera knappen och titta på <code>&lt;section class="ingredients hidden"&gt;</code> i Elements medan du klickar. <code>hidden</code> kommer och går.</li></ol>
+<p><code>.ingredients</code> sätter ingen <code>display</code>, så regeln <code>.hidden</code> får bestämma ensam. Sätt aldrig <code>display</code> på något som också ska kunna få <code>hidden</code>.</p>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<ol><li>En regel för klassen <code>.hidden</code> i <code>style.css</code> som gömmer elementet helt (<code>display</code>).</li><li>Ingrediensrutan får klassen <code>hidden</code> också i HTML, så att den är dold från början (två klasser, mellanslag emellan).</li><li>I lyssnaren: byt utskriften mot <code>classList.toggle()</code> med klassen <code>hidden</code> på rutan.</li></ol>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Ingredienserna är dolda när sidan laddas. <em>Visa ingredienser</em> visar dem, nästa klick döljer dem. Det sker genom en klass som har en regel i stilmallen.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> När sidan laddas syns knappen men inte rutan. Knappen visar och döljer rutan om och om igen, och i Elements kommer och går <code>hidden</code>.</div>
+<h2>Etapp 5 · Knappen för stor text</h2>
+<p><em>Varför:</em> en klass på <code>body</code> kan ändra hela sidan på en gång, eftersom allt annat ligger inuti <code>body</code>.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>I <code>recipe.html</code>: klicka sist på rad 9, <code>&lt;main&gt;</code>, tryck Enter och skriv:</li></ol>
+<pre><code class="lang-html">&lt;button class="text-size-button"&gt;Stor text&lt;/button&gt;</code></pre>
+<ol start="2"><li>Sist i <code>style.css</code>, efter <code>.hidden</code>-regeln och en tom rad, skriv:</li></ol>
+<pre><code class="lang-css">.large-text {
+  font-size: 1.25rem;
+}</code></pre>
+<ol start="3"><li>Sist i <code>script.js</code>, efter en tom rad, skriv:</li></ol>
+<pre><code class="lang-js">// Knappen som slår på och av stor text
+const textSizeButton = document.querySelector(".text-size-button");
+const body = document.querySelector("body");
+
+textSizeButton.addEventListener("click", function () {
+  body.classList.toggle("large-text");
+});</code></pre>
+<ol start="4"><li>Spara alla tre filerna. Klicka på <em>Stor text</em>: all text blir större, rubrikerna också. Klicka igen: tillbaka.</li><li>Titta på <code>&lt;body&gt;</code> högst upp i Elements medan du klickar: <code>class="large-text"</code> kommer och går.</li></ol>
+<ul><li><code>querySelector("body")</code> hittar elementet <code>body</code>, utan punkt eftersom det är ett element och inte en klass.</li><li><code>1.25rem</code> är 1,25 gånger den vanliga textstorleken. Rubrikerna har en storlek som räknas från texten runt omkring, så de växer med.</li><li>Knapparna fungerar oberoende av varandra: du kan ha stor text med ingredienserna både synliga och dolda.</li></ul>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<ol><li>En <code>button</code> med klassen <code>text-size-button</code> och texten <em>Stor text</em>, först inuti <code>main</code>.</li><li>En regel för klassen <code>.large-text</code> som sätter <code>font-size</code> till <code>1.25rem</code>.</li><li>I skriptet: hitta knappen och elementet <code>body</code>. När man klickar på knappen slås klassen <code>large-text</code> av och på på <code>body</code>.</li></ol>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Överst i receptet en knapp <em>Stor text</em> som slår på och av större text på hela sidan (1,25 gånger den vanliga), med en klass på <code>body</code>. Sidan ser ut som slutbilden när texten är normal och ingredienserna visas.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> <em>Stor text</em> gör all text större och sedan normal igen, och <code>body</code> får och tappar klassen <code>large-text</code> i Elements. Båda knapparna fungerar, och inget i Console är rött.</div>
+<hr />
+<h2>⚫ Svart · Utöka (frivilligt, utan facit)</h2>
+<p>Ett tips i en <em>dialogruta</em>, en ruta som läggs ovanpå sidan. HTML har ett eget element för det, <code>&lt;dialog&gt;</code>. Lägg ett <code>dialog</code>-element med klassen <code>tip</code> sist i <code>main</code>, med ett stycke (<em>Ett tips: låt smeten vila, då blir pannkakorna tunnare.</em>) och en knapp <em>Stäng</em>. En dialog syns inte förrän den öppnas. Lägg till en knapp <em>Visa tips</em>. I skriptet: hitta dialogen och de två knapparna. Klick på <em>Visa tips</em> kör <code>tip.showModal();</code>, som öppnar dialogen och gör resten av sidan grå. Klick på <em>Stäng</em> kör <code>tip.close();</code>. Prova också att trycka Esc när dialogen är öppen. Vad händer, och varför är det bra för den som använder tangentbordet?</p>
+<h2>Vanliga fel</h2>
+<ul><li>**<code>Cannot read properties of null (reading 'addEventListener')</code> i Console:** <code>querySelector</code> hittade inget. Kontrollera punkten (<code>".ingredients-button"</code>), stavningen jämfört med <code>class</code> i HTML, och att <code>&lt;script&gt;</code>-raden står sist i <code>body</code>. Står skriptet i <code>head</code> letar det efter knappen innan webbläsaren har läst den.</li><li><strong>Rutan syns hela tiden, eller kommer aldrig fram:</strong> syns den hela tiden saknas regeln <code>.hidden</code> eller klassen i HTML. Kommer den aldrig fram och <code>hidden</code> står kvar i Elements när du klickar, då körs inte lyssnaren: titta efter rött i Console.</li><li>**Inget fungerar, och Console visar <code>SyntaxError</code>:** en parentes eller klammer saknas, oftast sist i lyssnaren, där det ska stå <code>});</code>. Med ett syntaxfel körs ingen rad i filen, inte ens <code>Receptet är igång</code>.</li></ul>
+      <footer>Frontend UX26 · STI · vecka 47–50</footer>
+    </main>
+    <script>
+const knappar=document.querySelectorAll('.valj button');
+function visa(niva){document.querySelectorAll('details[data-niva]').forEach(d=>{d.open = niva==='alla' ? true : (niva==='inga' ? false : d.dataset.niva===niva)});
+knappar.forEach(k=>k.classList.toggle('aktiv',k.dataset.niva===niva));try{localStorage.setItem('niva',niva)}catch(e){}}
+knappar.forEach(k=>k.addEventListener('click',()=>visa(k.dataset.niva)));
+let start='inga';try{start=localStorage.getItem('niva')||'inga'}catch(e){}if(knappar.length)visa(start);
+document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent='Kopiera';
+b.addEventListener('click',()=>{navigator.clipboard.writeText(p.querySelector('code').innerText).then(()=>{b.textContent='Kopierat';setTimeout(()=>b.textContent='Kopiera',1500)})});p.appendChild(b)});
+</script>
+  </body>
+</html>

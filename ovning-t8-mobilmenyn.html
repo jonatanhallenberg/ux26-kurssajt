@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Övning T8 · Mobilmenyn – Frontend UX26</title>
+    <style>
+:root{--bg:#f6f4ef;--kort:#fff;--text:#1f2933;--dov:#5b6673;--linje:#d9d4c7;--ram:#2f5d8a;
+--gron:#1f7a4d;--gron-bg:#e3f4ea;--bla:#2f5d8a;--bla-bg:#e4eef8;--rod:#b23a3a;--rod-bg:#f9e5e5;--svart:#222;--svart-bg:#e8e8e8}
+*{box-sizing:border-box}body{margin:0;padding:24px 16px 64px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:var(--bg)}
+main{max-width:760px;margin:0 auto}h1{font-size:1.8rem;margin:0 0 4px}h2{font-size:1.35rem;margin:36px 0 8px;padding-top:12px;border-top:1px solid var(--linje)}h3{font-size:1.1rem;margin:20px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:26px}li{margin:4px 0}img{max-width:100%;height:auto;border:1px solid var(--linje);border-radius:8px;display:block;margin:8px 0 14px}
+img[src*="mobil"]{max-width:300px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;padding:1px 5px;border-radius:4px;background:#eeeae0}
+pre{position:relative;margin:8px 0 14px;padding:12px 14px;border-radius:8px;background:#1f2933;color:#f3f1ea;overflow:auto;font-size:.9rem;line-height:1.45}pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre button{position:absolute;top:6px;right:6px;font:inherit;font-size:.75rem;padding:3px 8px;border:1px solid #889;border-radius:6px;background:#2f3a46;color:#eee;cursor:pointer}pre button:hover{background:#3d4a58}
+blockquote{margin:0 0 12px;padding:8px 14px;border-left:4px solid var(--linje);background:var(--kort);border-radius:0 8px 8px 0;color:var(--dov)}
+table{border-collapse:collapse;margin:0 0 14px;width:100%}th,td{border:1px solid var(--linje);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--kort)}
+hr{border:0;border-top:1px solid var(--linje);margin:24px 0}
+details{margin:0 0 10px;border:1px solid var(--linje);border-radius:10px;background:var(--kort)}details>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;border-radius:10px}
+details>summary::-webkit-details-marker{display:none}details>summary::before{content:"▸";display:inline-block;width:1em;color:var(--dov)}details[open]>summary::before{content:"▾"}
+details>.inner{padding:4px 16px 8px;border-top:1px solid var(--linje)}
+details.gron>summary{background:var(--gron-bg);color:var(--gron)}details.bla>summary{background:var(--bla-bg);color:var(--bla)}details.rod>summary{background:var(--rod-bg);color:var(--rod)}details.svart>summary{background:var(--svart-bg);color:var(--svart)}
+.meta{color:var(--dov);margin:0 0 18px}.klar{padding:10px 14px;margin:14px 0 0;border-radius:8px;background:var(--kort);border:1px dashed var(--linje)}
+.valj{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;margin:0 0 18px;background:var(--kort);border:1px solid var(--linje);border-radius:10px}
+.valj span{color:var(--dov);margin-right:4px}.valj button{font:inherit;font-size:.9rem;padding:5px 12px;border:1px solid var(--linje);border-radius:999px;background:var(--bg);cursor:pointer}
+.valj button.aktiv{border-color:var(--ram);background:#eaf1f8;font-weight:600}
+nav.topp{font-size:.9rem;color:var(--dov);margin:0 0 14px}nav.topp a{color:var(--ram)}
+footer{margin-top:40px;color:var(--dov);font-size:.9rem;text-align:center}
+</style>
+  </head>
+  <body>
+    <main>
+      <nav class="topp"><a href="index.html">← Alla övningar</a></nav>
+<h1>Övning T8 · Mobilmenyn</h1>
+<p class="meta">Tisdag 1/12 · Eftermiddag · Vecka 49 · Kursmål F6, KUN5 · ca 35 min</p><div class="valj"><span>Visa nivå:</span><button type="button" data-niva="gron">🟢 Grön</button><button type="button" data-niva="bla">🔵 Blå</button><button type="button" data-niva="rod">🔴 Röd</button><button type="button" data-niva="alla">Alla</button><button type="button" data-niva="inga">Fäll ihop</button></div>
+<p><strong>Läs så här:</strong> Välj en nivå per etapp: 🟢 Grön ger dig varje steg, 🔵 Blå säger vad som behövs men inte koden, 🔴 Röd ger bara kravet. Etapperna är desamma på alla nivåer, så du kan byta nivå mellan etapperna (och mitt i om du fastnar). Varje etapp slutar med <em>Så vet du att etappen är klar</em>: kontrollera den innan du går vidare. Längst ner finns <em>Vanliga fel</em> och, om du vill ha mer, ⚫ Svart.</p>
+<p><strong>Du bygger:</strong> Fyrmuseets sida från Övning R5 får en mobilmeny. I mobilen göms länkarna, och i sidhuvudet sitter en knapp, <em>Meny</em>, som visar och döljer dem. På en bred skärm finns ingen knapp och länkarna syns som förut. Knappen berättar dessutom för skärmläsare om menyn är öppen. Det här är den vanligaste interaktionen på en webbplats, och du gör den på samma sätt i ditt projekt: etapperna går att följa rakt av där, se <em>I ditt eget projekt</em> längst ner.</p>
+<img src="bilder/t8-slutbild-mobil.png" alt="Slutbild i mobilbredd: sidhuvudet med Fyrmuseet i Hamnviken, knappen Meny under och de tre länkarna Start, Besök och Boka visning under varandra, efter ett klick på Meny" />
+<p>Bilden visar mobilen efter ett klick på <em>Meny</em>. När sidan just har laddats syns bara namnet och knappen. I datorbredd ser sidhuvudet ut som förut, utan knapp:</p>
+<img src="bilder/t8-slutbild.png" alt="Slutbild i datorbredd: namnet till vänster och länkarna Start, Besök och Boka visning på rad till höger, ingen knapp" />
+<p><strong>Du behöver:</strong> mappen <code>ovningar</code> öppen i VS Code, Live Server och Chrome. Mappen <code>t8-start</code>: startfilerna ligger i Learnpoint, i övningens kursdel. Det är Fyrmuseets sida från Övning R5, färdig. Övning T7 gjord, och dagens demo sedd.</p>
+<hr />
+<h2>Etapp 1 · Knappen och skriptet</h2>
+<p><em>Varför:</em> knappen ska finnas i HTML från början, och skriptet behöver en egen fil som är länkad sist.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>Packa upp startfilerna från Learnpoint och dra mappen <code>t8-start</code> till <strong>OVNINGAR</strong> i VS Code.</li><li>Öppna <code>index.html</code>. Klicka sist på rad 11, <code>&lt;h1&gt;Fyrmuseet i Hamnviken&lt;/h1&gt;</code>, tryck Enter och skriv:</li></ol>
+<pre><code class="lang-html">&lt;button class="menu-button" aria-expanded="false"&gt;Meny&lt;/button&gt;</code></pre>
+<p>Sidhuvudet ser nu ut så här:</p>
+<pre><code class="lang-html">    &lt;header&gt;
+      &lt;h1&gt;Fyrmuseet i Hamnviken&lt;/h1&gt;
+      &lt;button class="menu-button" aria-expanded="false"&gt;Meny&lt;/button&gt;
+      &lt;nav&gt;
+        &lt;a href="index.html"&gt;Start&lt;/a&gt;
+        &lt;a href="visit.html"&gt;Besök&lt;/a&gt;
+        &lt;a href="booking.html"&gt;Boka visning&lt;/a&gt;
+      &lt;/nav&gt;
+    &lt;/header&gt;</code></pre>
+<p>Attributet <code>aria-expanded</code> förklaras i etapp 5. Skriv det redan nu.</p>
+<ol start="3"><li>Skapa <code>script.js</code> i <code>t8-start</code> (högerklicka på mappen, <strong>New File…</strong>) och skriv:</li></ol>
+<pre><code class="lang-js">// Menyknappen: visar och döljer menyn i mobilen
+console.log("Fyrmuseet är igång");</code></pre>
+<ol start="4"><li>I <code>index.html</code>: klicka sist på raden <code>&lt;/footer&gt;</code> (rad 80), tryck Enter och skriv:</li></ol>
+<pre><code class="lang-html">&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
+<ol start="5"><li>Spara allt. Öppna <code>index.html</code> med Live Server och öppna Console (Cmd+Option+J / Ctrl+Shift+J).</li><li>Slå på enhetsläget i DevTools (Cmd+Shift+M / Ctrl+Shift+M, eller ikonen med en mobil framför en surfplatta) och välj en mobil, till exempel iPhone 12 Pro. Låt enhetsläget vara på.</li></ol>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<ol><li>En <code>button</code> i <code>header</code>, mellan <code>h1</code> och <code>nav</code>, med klassen <code>menu-button</code>, attributet <code>aria-expanded="false"</code> och texten <em>Meny</em>.</li><li>En ny <code>script.js</code> med en kommentar och en <code>console.log()</code>-rad, länkad sist i <code>body</code>.</li><li>Öppna sidan med Live Server, öppna Console och slå på enhetsläget med en mobil vald.</li></ol>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>En knapp <em>Meny</em> i sidhuvudet mellan namnet och länkarna, med <code>aria-expanded="false"</code> och klassen <code>menu-button</code>. En länkad <code>script.js</code> som syns i Console.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Knappen <em>Meny</em> syns i sidhuvudet, i både mobil och dator. Console visar <code>Fyrmuseet är igång</code>. Knappen gör inget än.</div>
+<h2>Etapp 2 · Mobilen först: menyn göms</h2>
+<p><em>Varför:</em> grundreglerna är mobilens, och i mobilen ska länkarna vara gömda tills någon ber om dem.</p>
+<p>Du ändrar tre regler och lägger till två. Allt skrivs i grundreglerna, <em>ovanför</em> <code>@media</code>.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>Öppna <code>style.css</code>. I regeln <code>header</code> (rad 52): byt raden <code>flex-direction: column;</code> mot två rader, så att regeln blir:</li></ol>
+<pre><code class="lang-css">header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  color: #ffffff;
+  background-color: #1d3a52;
+}</code></pre>
+<ol start="2"><li>Regeln <code>nav</code> (rad 63–66, efter <code>header</code>) ser ut så här i dag:</li></ol>
+<pre><code class="lang-css">nav {
+  display: flex;
+  gap: 8px;
+}</code></pre>
+<p>Ta bort den, och skriv tre regler på dess plats:</p>
+<pre><code class="lang-css">.menu-button {
+  padding: 8px 16px;
+  font-size: 1rem;
+  color: #1d3a52;
+  background-color: #ffffff;
+  border: 0;
+  border-radius: 4px;
+}
+
+nav {
+  display: none;
+  width: 100%;
+}
+
+.open {
+  display: block;
+}</code></pre>
+<ol start="3"><li>Spara och titta i enhetsläget: namnet och knappen står i sidhuvudet, och länkarna är borta.</li><li>Slå av enhetsläget och titta i datorbredd. Länkarna är borta där också. Det är väntat: datorn får sina regler i etapp 4.</li></ol>
+<ul><li><code>flex-wrap: wrap</code> låter barnen i sidhuvudet gå vidare till en ny rad när de inte får plats. <code>gap: 8px</code> ger luft mellan raderna.</li><li><code>nav</code> med <code>width: 100%</code> tar hela bredden, och hamnar därför alltid på en egen rad under namnet och knappen när den syns.</li><li><code>.open { display: block; }</code> är regeln som visar menyn igen. En klass vinner över ett element, så när <code>nav</code> får klassen <code>open</code> gäller <code>display: block</code>, fast regeln för <code>nav</code> säger <code>none</code>.</li></ul>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<ol><li>I <code>header</code>: byt <code>flex-direction: column</code> mot <code>flex-wrap: wrap</code> och <code>gap: 8px</code>.</li><li>Ersätt regeln <code>nav</code> med tre regler:<ul><li><code>.menu-button</code>: <code>padding</code> 8px 16px, <code>font-size</code> 1rem, mörkblå text och vit bakgrund ur paletten, ingen <code>border</code>, <code>border-radius</code> 4px</li><li><code>nav</code>: gömd (<code>display: none</code>) och lika bred som sidhuvudet (<code>width: 100%</code>)</li><li><code>.open</code>: synlig som block</li></ul></li><li>Allt i grundreglerna, ovanför media queryn.</li></ol>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>I mobilbredd: namnet och en vit knapp i sidhuvudet, inga länkar. Det ska finnas en klass, <code>open</code>, som visar menyn som block på en egen rad under namnet och knappen.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> I enhetsläget syns namnet och en vit <em>Meny</em>-knapp, men inga länkar. I datorbredd syns inga länkar heller (det rättar du i etapp 4).</div>
+<h2>Etapp 3 · Knappen öppnar menyn</h2>
+<p><em>Varför:</em> det här är hela interaktionen: hitta knappen och menyn, lyssna på knappen, slå av och på klassen <code>open</code>.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>I <code>script.js</code>: byt raden <code>console.log("Fyrmuseet är igång");</code> mot:</li></ol>
+<pre><code class="lang-js">const menuButton = document.querySelector(".menu-button");
+const nav = document.querySelector("nav");
+
+menuButton.addEventListener("click", function () {
+  nav.classList.toggle("open");
+});</code></pre>
+<ol start="2"><li>Spara och titta i enhetsläget. Klicka på <em>Meny</em>: länkarna fälls ut under, en per rad. Klicka igen: de försvinner.</li><li>Inspektera knappen och titta på <code>&lt;nav&gt;</code> i Elements medan du klickar: <code>class="open"</code> kommer och går.</li></ol>
+<p><code>querySelector("nav")</code> utan punkt, för <code>nav</code> är ett element. <code>toggle("open")</code> utan punkt, för i <code>classList</code> skriver du bara namnet.</p>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Hitta knappen (klassen) och menyn (elementet <code>nav</code>) och spara dem i <code>menuButton</code> och <code>nav</code>. Lyssna efter <code>"click"</code> på knappen. I funktionen: slå av och på klassen <code>open</code> på <code>nav</code> med <code>classList.toggle()</code>.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>I mobilbredd visar ett klick på <em>Meny</em> länkarna under sidhuvudets första rad, och nästa klick döljer dem.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> I enhetsläget öppnar och stänger knappen menyn, och sidan ser ut som mobilslutbilden när menyn är öppen. Elements visar <code>class="open"</code> på <code>nav</code> när menyn är öppen.</div>
+<h2>Etapp 4 · Datorbredden</h2>
+<p><em>Varför:</em> på en bred skärm finns plats för länkarna, så där ska knappen bort och menyn alltid synas.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>I <code>style.css</code>, i media queryn längst ner: klicka sist på raden <code>}</code> som stänger regeln <code>header, .card-row, footer</code> (rad 150), tryck Enter två gånger och skriv tre regler till, <em>inuti</em> media queryn:</li></ol>
+<pre><code class="lang-css">  .menu-button {
+    display: none;
+  }
+
+  nav {
+    display: block;
+    width: auto;
+  }
+
+  nav a {
+    display: inline-block;
+  }</code></pre>
+<ol start="2"><li>Spara. Media queryn ser nu ut så här:</li></ol>
+<pre><code class="lang-css">@media (min-width: 700px) {
+  header,
+  .card-row,
+  footer {
+    flex-direction: row;
+  }
+
+  .menu-button {
+    display: none;
+  }
+
+  nav {
+    display: block;
+    width: auto;
+  }
+
+  nav a {
+    display: inline-block;
+  }
+}</code></pre>
+<p>Den sista <code>}</code> stänger hela <code>@media</code>.</p>
+<ol start="3"><li>Slå av enhetsläget: namnet till vänster, länkarna på rad till höger, ingen knapp.</li><li>Slå på enhetsläget igen, välj <strong>Responsive</strong> och skriv <code>699</code> som bredd: knappen. Skriv <code>700</code>: länkarna. Öppna menyn i 699, byt till 700 och tillbaka till 699. Det ser rätt ut hela vägen.</li></ol>
+<ul><li>I datorbredd gäller fortfarande <code>nav { display: none; }</code> från grundreglerna, men regeln i media queryn står senare och vinner.</li><li><code>width: auto</code> tar tillbaka <code>width: 100%</code>, så att menyn får plats bredvid namnet.</li><li><code>inline-block</code> lägger länkarna på rad. I mobilen är de <code>block</code>, en per rad.</li></ul>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Tre regler till inuti den media query som redan finns (<code>min-width: 700px</code>):</p>
+<ol><li><code>.menu-button</code> göms (<code>display: none</code>)</li><li><code>nav</code> visas som <code>block</code> och får <code>width: auto</code></li><li><code>nav a</code> blir <code>inline-block</code>, så att länkarna står på rad</li></ol>
+<p>Prova bredderna 699 och 700 i enhetsläget, med menyn både öppen och stängd.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Från 700 pixlar och uppåt syns ingen knapp och länkarna står på rad till höger om namnet, oavsett om menyn var öppen i mobilen. Sidan ser ut som datorslutbilden.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Över 700 pixlar: ingen knapp, länkarna på rad, som datorslutbilden. Under 700: knappen, och menyn öppnas och stängs.</div>
+<h2>Etapp 5 · Knappen berättar om menyn är öppen</h2>
+<p><em>Varför:</em> den som använder skärmläsare ser inte att menyn fälls ut, så knappen måste säga det, och det är en del av WCAG som du känner igen från Interaktionsdesign.</p>
+<p><code>aria-expanded</code> är ett attribut som skärmläsare läser upp: <code>"false"</code> betyder att det knappen styr är stängt, <code>"true"</code> att det är öppet. Det står <code>"false"</code> i HTML från början, och nu ska skriptet ändra det vid varje klick.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>I <code>script.js</code>: lägg till en tom rad och två rader till inuti lyssnaren, efter <code>toggle</code>-raden. Hela skriptet blir:</li></ol>
+<pre><code class="lang-js">// Menyknappen: visar och döljer menyn i mobilen
+const menuButton = document.querySelector(".menu-button");
+const nav = document.querySelector("nav");
+
+menuButton.addEventListener("click", function () {
+  nav.classList.toggle("open");
+
+  const isOpen = nav.classList.contains("open");
+  menuButton.setAttribute("aria-expanded", isOpen);
+});</code></pre>
+<p>Saknas kommentaren på första raden: skriv den också.</p>
+<ol start="2"><li>Spara. Slå på enhetsläget. Inspektera knappen så att <code>&lt;button class="menu-button" aria-expanded="false"&gt;</code> syns i Elements.</li><li>Klicka på <em>Meny</em> på sidan och titta på knappen i Elements: <code>aria-expanded="true"</code>. Klicka igen: <code>"false"</code>.</li></ol>
+<ul><li><code>classList.contains("open")</code> frågar om menyn har klassen <code>open</code> just nu. Svaret är <code>true</code> (ja) eller <code>false</code> (nej), och det sparas i <code>isOpen</code>. Raden står efter <code>toggle</code>, så svaret gäller läget <em>efter</em> klicket.</li><li><code>setAttribute("aria-expanded", isOpen)</code> ger knappens attribut det värdet. Attributet blir texten <code>"true"</code> eller <code>"false"</code>.</li></ul>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Efter <code>toggle</code>-raden i lyssnaren: fråga om <code>nav</code> har klassen <code>open</code> med <code>classList.contains()</code> och spara svaret i en <code>const</code> som heter <code>isOpen</code>. Ge sedan knappens attribut <code>aria-expanded</code> det värdet med <code>setAttribute()</code>. Titta på knappen i Elements medan du klickar.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Knappens <code>aria-expanded</code> är <code>"true"</code> när menyn är öppen och <code>"false"</code> när den är stängd, alltid.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> I Elements växlar knappen mellan <code>aria-expanded="true"</code> och <code>aria-expanded="false"</code> i takt med att menyn öppnas och stängs. Menyn fungerar som förut, och inget i Console är rött.</div>
+<hr />
+<h2>⚫ Svart · Utöka (frivilligt, utan facit)</h2>
+<p>Gör knappen tydligare: byt texten <em>Meny</em> mot <em>Meny ☰</em>, och ge knappen en synlig ram när den har fokus från tangentbordet. Egenskapen heter <code>outline</code> och selektorn <code>.menu-button:focus-visible</code>. Prova sedan menyn med bara tangentbordet: Tab till knappen, Enter för att öppna, Tab vidare in i länkarna. Slå på skärmläsaren (VoiceOver på Mac: Cmd+F5; Skärmläsaren på Windows: Ctrl+Windows+Enter) och lyssna på vad den säger om knappen före och efter klick.</p>
+<h2>I ditt eget projekt</h2>
+<p>Samma fem etapper, i samma ordning, med samma klassnamn: knappen <code>menu-button</code> med <code>aria-expanded="false"</code> i ditt sidhuvud, <code>script.js</code> länkad sist i <code>body</code>, <code>nav</code> gömd och <code>.open</code> som visar den, skriptet ovan, och tilläggen i den media query du redan har. Det här skiljer:</p>
+<ul><li><strong>Knappen och skriptet på alla sidor.</strong> Skriptet letar efter <code>.menu-button</code>. Länkar du <code>script.js</code> från en sida som saknar knappen blir det rött i Console. Lägg knappen i sidhuvudet på varje sida.</li><li><strong>Din brytpunkt.</strong> Har du en annan bredd än 700 pixlar, lägg tilläggen i din media query.</li><li><strong>Länkar i en lista.</strong> Ligger dina länkar i en <code>ul</code> inuti <code>nav</code>, som i demon, låter du listans regler vara och hoppar över <code>nav a</code> i etapp 4.</li></ul>
+<h2>Vanliga fel</h2>
+<ul><li>**<code>Cannot read properties of null (reading 'addEventListener')</code>:** <code>querySelector(".menu-button")</code> hittade ingen knapp. Kontrollera punkten och stavningen mot <code>class</code> i HTML, och att <code>&lt;script&gt;</code>-raden står sist i <code>body</code>. På en sida utan knapp blir det alltid så.</li><li>**Klassen <code>open</code> kommer och går i Elements, men menyn syns aldrig:** regeln <code>.open</code> saknas, är felstavad, eller står inuti media queryn. Den ska stå i grundreglerna. Kontrollera också att det står <code>toggle("open")</code> i skriptet och <code>.open</code> i CSS, samma ord.</li><li><strong>I datorbredd syns knappen, eller inga länkar:</strong> reglerna i etapp 4 står utanför media queryn (efter dess sista <code>}</code>), eller så saknas en <code>}</code>. Räkna klamrarna: varje regel har en, och <code>@media</code> har en egen sist.</li></ul>
+      <footer>Frontend UX26 · STI · vecka 47–50</footer>
+    </main>
+    <script>
+const knappar=document.querySelectorAll('.valj button');
+function visa(niva){document.querySelectorAll('details[data-niva]').forEach(d=>{d.open = niva==='alla' ? true : (niva==='inga' ? false : d.dataset.niva===niva)});
+knappar.forEach(k=>k.classList.toggle('aktiv',k.dataset.niva===niva));try{localStorage.setItem('niva',niva)}catch(e){}}
+knappar.forEach(k=>k.addEventListener('click',()=>visa(k.dataset.niva)));
+let start='inga';try{start=localStorage.getItem('niva')||'inga'}catch(e){}if(knappar.length)visa(start);
+document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent='Kopiera';
+b.addEventListener('click',()=>{navigator.clipboard.writeText(p.querySelector('code').innerText).then(()=>{b.textContent='Kopierat';setTimeout(()=>b.textContent='Kopiera',1500)})});p.appendChild(b)});
+</script>
+  </body>
+</html>

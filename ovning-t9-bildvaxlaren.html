@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Övning T9 · Bildväxlaren – Frontend UX26</title>
+    <style>
+:root{--bg:#f6f4ef;--kort:#fff;--text:#1f2933;--dov:#5b6673;--linje:#d9d4c7;--ram:#2f5d8a;
+--gron:#1f7a4d;--gron-bg:#e3f4ea;--bla:#2f5d8a;--bla-bg:#e4eef8;--rod:#b23a3a;--rod-bg:#f9e5e5;--svart:#222;--svart-bg:#e8e8e8}
+*{box-sizing:border-box}body{margin:0;padding:24px 16px 64px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:var(--bg)}
+main{max-width:760px;margin:0 auto}h1{font-size:1.8rem;margin:0 0 4px}h2{font-size:1.35rem;margin:36px 0 8px;padding-top:12px;border-top:1px solid var(--linje)}h3{font-size:1.1rem;margin:20px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:26px}li{margin:4px 0}img{max-width:100%;height:auto;border:1px solid var(--linje);border-radius:8px;display:block;margin:8px 0 14px}
+img[src*="mobil"]{max-width:300px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;padding:1px 5px;border-radius:4px;background:#eeeae0}
+pre{position:relative;margin:8px 0 14px;padding:12px 14px;border-radius:8px;background:#1f2933;color:#f3f1ea;overflow:auto;font-size:.9rem;line-height:1.45}pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre button{position:absolute;top:6px;right:6px;font:inherit;font-size:.75rem;padding:3px 8px;border:1px solid #889;border-radius:6px;background:#2f3a46;color:#eee;cursor:pointer}pre button:hover{background:#3d4a58}
+blockquote{margin:0 0 12px;padding:8px 14px;border-left:4px solid var(--linje);background:var(--kort);border-radius:0 8px 8px 0;color:var(--dov)}
+table{border-collapse:collapse;margin:0 0 14px;width:100%}th,td{border:1px solid var(--linje);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--kort)}
+hr{border:0;border-top:1px solid var(--linje);margin:24px 0}
+details{margin:0 0 10px;border:1px solid var(--linje);border-radius:10px;background:var(--kort)}details>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;border-radius:10px}
+details>summary::-webkit-details-marker{display:none}details>summary::before{content:"▸";display:inline-block;width:1em;color:var(--dov)}details[open]>summary::before{content:"▾"}
+details>.inner{padding:4px 16px 8px;border-top:1px solid var(--linje)}
+details.gron>summary{background:var(--gron-bg);color:var(--gron)}details.bla>summary{background:var(--bla-bg);color:var(--bla)}details.rod>summary{background:var(--rod-bg);color:var(--rod)}details.svart>summary{background:var(--svart-bg);color:var(--svart)}
+.meta{color:var(--dov);margin:0 0 18px}.klar{padding:10px 14px;margin:14px 0 0;border-radius:8px;background:var(--kort);border:1px dashed var(--linje)}
+.valj{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;margin:0 0 18px;background:var(--kort);border:1px solid var(--linje);border-radius:10px}
+.valj span{color:var(--dov);margin-right:4px}.valj button{font:inherit;font-size:.9rem;padding:5px 12px;border:1px solid var(--linje);border-radius:999px;background:var(--bg);cursor:pointer}
+.valj button.aktiv{border-color:var(--ram);background:#eaf1f8;font-weight:600}
+nav.topp{font-size:.9rem;color:var(--dov);margin:0 0 14px}nav.topp a{color:var(--ram)}
+footer{margin-top:40px;color:var(--dov);font-size:.9rem;text-align:center}
+</style>
+  </head>
+  <body>
+    <main>
+      <nav class="topp"><a href="index.html">← Alla övningar</a></nav>
+<h1>Övning T9 · Bildväxlaren</h1>
+<p class="meta">Tisdag 1/12 · Eftermiddag · Vecka 49 · Kursmål F6, KUN5 · ca 30 min · för dig som är klar med projektsteget</p><div class="valj"><span>Visa nivå:</span><button type="button" data-niva="gron">🟢 Grön</button><button type="button" data-niva="bla">🔵 Blå</button><button type="button" data-niva="rod">🔴 Röd</button><button type="button" data-niva="alla">Alla</button><button type="button" data-niva="inga">Fäll ihop</button></div>
+<p><strong>Läs så här:</strong> Välj en nivå per etapp: 🟢 Grön ger dig varje steg, 🔵 Blå säger vad som behövs men inte koden, 🔴 Röd ger bara kravet. Etapperna är desamma på alla nivåer, så du kan byta nivå mellan etapperna (och mitt i om du fastnar). Varje etapp slutar med <em>Så vet du att etappen är klar</em>: kontrollera den innan du går vidare. Längst ner finns <em>Vanliga fel</em> och, om du vill ha mer, ⚫ Svart.</p>
+<p><strong>Du bygger:</strong> Fotoklubben Bländarens startsida har fått ett avsnitt, <em>Månadens bilder</em>, med en stor bild. Du lägger till tre knappar under bilden, <em>Hamnen</em>, <em>Julmarknaden</em> och <em>Skogen</em>, och varje knapp byter den stora bilden. Den här gången slår skriptet inte av och på en klass. Det byter värdet på två attribut i <code>img</code>: <code>src</code>, vilken bildfil som visas, och <code>alt</code>, texten som beskriver bilden för den som inte ser den.</p>
+<img src="bilder/t9-slutbild.png" alt="Slutbild: Fotoklubben Bländarens startsida med avsnittet Månadens bilder, där julmarknaden visas i den stora bilden och tre blå knappar Hamnen, Julmarknaden och Skogen står under" />
+<p>Bilden visar sidan efter ett klick på <em>Julmarknaden</em>. När sidan just har laddats visar den stora bilden hamnen.</p>
+<p><strong>Du behöver:</strong> mappen <code>ovningar</code> öppen i VS Code, Live Server och Chrome. Mappen <code>t9-start</code>: startfilerna ligger i Learnpoint, i övningens kursdel. Det är Fotoklubbens sidor från Övning R6, med avsnittet <em>Månadens bilder</em> och tre bilder i mappen <code>images</code>. Övning T7 gjord.</p>
+<hr />
+<h2>Etapp 1 · Knapparna och skriptet</h2>
+<p><em>Varför:</em> knapparna ska finnas i HTML innan skriptet kan hitta dem, och skriptet länkas bara från sidan som har dem.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>Packa upp startfilerna från Learnpoint, dra mappen <code>t9-start</code> till <strong>OVNINGAR</strong> i VS Code och öppna <code>index.html</code> med Live Server. Titta på <em>Månadens bilder</em>: en bild på en hamn i skymningen.</li><li>I <code>index.html</code>: bilden är raderna 29–33, och slutar med <code>/&gt;</code> på rad 33. Klicka sist på rad 33, tryck Enter och skriv:</li></ol>
+<pre><code class="lang-html">&lt;div class="buttons"&gt;
+  &lt;button class="button harbor-button"&gt;Hamnen&lt;/button&gt;
+  &lt;button class="button market-button"&gt;Julmarknaden&lt;/button&gt;
+  &lt;button class="button forest-button"&gt;Skogen&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+<ol start="3"><li>Spara. Tre blå knappar står på rad under bilden.</li><li>Klicka sist på raden <code>&lt;/footer&gt;</code> (rad 77), tryck Enter och skriv:</li></ol>
+<pre><code class="lang-html">&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
+<ol start="5"><li>Skapa <code>script.js</code> i <code>t9-start</code> och skriv:</li></ol>
+<pre><code class="lang-js">// Bildväxlaren: tre knappar som byter den stora bilden
+console.log("Bildväxlaren är igång");</code></pre>
+<ol start="6"><li>Spara och öppna Console (Cmd+Option+J / Ctrl+Shift+J).</li></ol>
+<ul><li>Varje knapp har två klasser. <code>button</code> finns redan i stilmallen och ger den blå knappstilen. Den andra, till exempel <code>harbor-button</code>, är bara till för att skriptet ska kunna hitta just den knappen. Klassen <code>buttons</code> på <code>div</code> lägger knapparna på rad, den finns också redan.</li><li>Skriptet länkas bara från <code>index.html</code>. Sidan <code>signup.html</code> har inga knappar för bilden, och letar skriptet efter något som inte finns blir det rött i Console.</li></ul>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<ol><li>Efter bilden i <em>Månadens bilder</em>: en <code>div</code> med klassen <code>buttons</code> och tre <code>button</code> inuti, med texterna <em>Hamnen</em>, <em>Julmarknaden</em> och <em>Skogen</em>. Varje knapp har två klasser: <code>button</code>, och en egen (<code>harbor-button</code>, <code>market-button</code>, <code>forest-button</code>).</li><li>En ny <code>script.js</code> med en <code>console.log()</code>-rad, länkad sist i <code>body</code> i <code>index.html</code>, inte i <code>signup.html</code>.</li></ol>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Tre knappar på rad under den stora bilden, i klubbens knappstil, och ett länkat skript på startsidan.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Tre blå knappar står på rad under bilden. Console visar <code>Bildväxlaren är igång</code>. Knapparna gör inget än.</div>
+<h2>Etapp 2 · Hitta bilden och knapparna</h2>
+<p><em>Varför:</em> fyra element ska hittas, och det går fortare att se att alla är rätt i Console innan du lyssnar på något.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>I <code>script.js</code>: byt raden <code>console.log("Bildväxlaren är igång");</code> mot:</li></ol>
+<pre><code class="lang-js">const photo = document.querySelector(".big-photo");
+const harborButton = document.querySelector(".harbor-button");
+const marketButton = document.querySelector(".market-button");
+const forestButton = document.querySelector(".forest-button");
+
+console.log(photo);</code></pre>
+<ol start="2"><li>Spara. Console visar <code>&lt;img class="big-photo" src="images/harbor.svg" alt="Hamnen i skymningen med tända lyktor"&gt;</code>. Bilden har klassen <code>big-photo</code> redan i HTML, och den ger den full bredd och rundade hörn.</li></ol>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Hitta bilden (klassen <code>big-photo</code>) och de tre knapparna med <code>querySelector()</code>, och spara dem i fyra variabler: <code>photo</code>, <code>harborButton</code>, <code>marketButton</code> och <code>forestButton</code>. Skriv ut bilden i Console.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Skriptet har hittat den stora bilden och de tre knapparna, och bilden syns i Console.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Console visar <code>img</code>-elementet med <code>src="images/harbor.svg"</code>, inte <code>null</code>.</div>
+<h2>Etapp 3 · En knapp byter bilden</h2>
+<p><em>Varför:</em> att byta värdet på ett attribut är det som byter vad bilden visar, och <code>alt</code> måste följa med så att beskrivningen stämmer.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>I <code>script.js</code>: ta bort raden <code>console.log(photo);</code> och skriv i stället:</li></ol>
+<pre><code class="lang-js">marketButton.addEventListener("click", function () {
+  photo.setAttribute("src", "images/market.svg");
+  photo.setAttribute("alt", "Julmarknadens stånd i mörkret, med ljusslingor");
+});</code></pre>
+<ol start="2"><li>Spara och klicka på <em>Julmarknaden</em>. Den stora bilden blir tre marknadsstånd med ljusslingor.</li><li>Inspektera den stora bilden och titta i Elements: <code>src</code> och <code>alt</code> har de nya värdena.</li></ol>
+<ul><li><code>setAttribute</code> sätter ett attribut på elementet. Den får två saker: attributets namn och det nya värdet.</li><li>Sökvägen <code>"images/market.svg"</code> är samma sorts sökväg som i HTML: från sidan, in i mappen <code>images</code>.</li><li>Byter du bara <code>src</code> säger <code>alt</code> fortfarande att bilden visar hamnen, och det är det en skärmläsare läser upp. Därför byter du alltid båda.</li></ul>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Lyssna efter klick på <em>Julmarknaden</em>. I funktionen: ge bildens <code>src</code> värdet <code>images/market.svg</code> och dess <code>alt</code> värdet <em>Julmarknadens stånd i mörkret, med ljusslingor</em>. Metoden heter <code>setAttribute()</code> och tar attributets namn och värdet.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Ett klick på <em>Julmarknaden</em> visar bilden <code>images/market.svg</code> i den stora bilden, med en <code>alt</code>-text som beskriver julmarknaden.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Efter ett klick på <em>Julmarknaden</em> visar den stora bilden marknadsstånden, och Elements visar <code>src="images/market.svg"</code> och den nya <code>alt</code>-texten.</div>
+<h2>Etapp 4 · Alla tre knapparna</h2>
+<p><em>Varför:</em> varje knapp behöver en egen lyssnare, och <em>Hamnen</em> behövs för att komma tillbaka till den första bilden.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>Lägg till två lyssnare i <code>script.js</code>, en före och en efter den du har. Hela skriptet blir:</li></ol>
+<pre><code class="lang-js">// Bildväxlaren: tre knappar som byter den stora bilden
+const photo = document.querySelector(".big-photo");
+const harborButton = document.querySelector(".harbor-button");
+const marketButton = document.querySelector(".market-button");
+const forestButton = document.querySelector(".forest-button");
+
+harborButton.addEventListener("click", function () {
+  photo.setAttribute("src", "images/harbor.svg");
+  photo.setAttribute("alt", "Hamnen i skymningen med tända lyktor");
+});
+
+marketButton.addEventListener("click", function () {
+  photo.setAttribute("src", "images/market.svg");
+  photo.setAttribute("alt", "Julmarknadens stånd i mörkret, med ljusslingor");
+});
+
+forestButton.addEventListener("click", function () {
+  photo.setAttribute("src", "images/forest.svg");
+  photo.setAttribute("alt", "Granar i dimma på en höstmorgon");
+});</code></pre>
+<p>Saknas kommentaren på första raden: skriv den också.</p>
+<ol start="2"><li>Spara och klicka på knapparna i olika ordning. Varje knapp visar sin bild, hur många gånger du än klickar.</li></ol>
+<p><code>alt</code>-texten för hamnen är densamma som står i <code>index.html</code>, så att sidan är likadan efter ett klick på <em>Hamnen</em> som när den laddades.</p>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>En lyssnare till för <em>Hamnen</em> (<code>images/harbor.svg</code>, samma <code>alt</code> som i <code>index.html</code>) och en för <em>Skogen</em> (<code>images/forest.svg</code>, <em>Granar i dimma på en höstmorgon</em>), på samma sätt som för <em>Julmarknaden</em>.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Varje knapp visar sin bild med en <code>alt</code>-text som stämmer: hamnen, julmarknaden och skogen. Sidan ser ut som slutbilden efter ett klick på <em>Julmarknaden</em>.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Alla tre knapparna byter bilden, och <code>alt</code> i Elements beskriver alltid den bild som syns. Inget i Console är rött, inte heller på sidan <em>Anmälan</em>.</div>
+<hr />
+<h2>⚫ Svart · Utöka (frivilligt, utan facit)</h2>
+<p>Visa vilken bild som är vald: knappen för bilden som syns ska ha en annan färg, till exempel med klubbens klass <code>button-light</code>. Först måste klassen tas bort från alla tre knapparna, sedan läggas på den som klickades. Att ta bort från alla på en gång går med två saker du inte har sett förut: <code>document.querySelectorAll(".buttons button")</code> hittar <em>alla</em> element som passar selektorn, inte bara det första, och <code>.forEach(function (button) { … })</code> kör funktionen en gång för varje element, med elementet i <code>button</code>. Skriv en egen funktion som gör det, och anropa den i varje lyssnare innan du lägger på klassen. Glöm inte att knappen för hamnen ska vara vald när sidan laddas.</p>
+<h2>Vanliga fel</h2>
+<ul><li><strong>Bilden blir en trasig ikon, eller försvinner:</strong> sökvägen i <code>src</code> stämmer inte med filen. Jämför med filpanelen: mappen heter <code>images</code>, filerna <code>harbor.svg</code>, <code>market.svg</code> och <code>forest.svg</code>, med små bokstäver. I Console står <code>404</code> och filnamnet som inte hittades.</li><li>**Rött på sidan Anmälan, <code>Cannot read properties of null (reading 'addEventListener')</code>:** du har länkat <code>script.js</code> från <code>signup.html</code> också. Där finns inga knappar för bilden. Ta bort <code>&lt;script&gt;</code>-raden i <code>signup.html</code>.</li><li><strong>En knapp visar fel bild:</strong> du har kopierat en lyssnare och glömt byta knappens namn på första raden eller filnamnet inuti. Varje lyssnare har ett knappnamn och ett filnamn som hör ihop.</li></ul>
+      <footer>Frontend UX26 · STI · vecka 47–50</footer>
+    </main>
+    <script>
+const knappar=document.querySelectorAll('.valj button');
+function visa(niva){document.querySelectorAll('details[data-niva]').forEach(d=>{d.open = niva==='alla' ? true : (niva==='inga' ? false : d.dataset.niva===niva)});
+knappar.forEach(k=>k.classList.toggle('aktiv',k.dataset.niva===niva));try{localStorage.setItem('niva',niva)}catch(e){}}
+knappar.forEach(k=>k.addEventListener('click',()=>visa(k.dataset.niva)));
+let start='inga';try{start=localStorage.getItem('niva')||'inga'}catch(e){}if(knappar.length)visa(start);
+document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent='Kopiera';
+b.addEventListener('click',()=>{navigator.clipboard.writeText(p.querySelector('code').innerText).then(()=>{b.textContent='Kopierat';setTimeout(()=>b.textContent='Kopiera',1500)})});p.appendChild(b)});
+</script>
+  </body>
+</html>
