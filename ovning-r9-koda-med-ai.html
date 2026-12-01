@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Övning R9 · Koda med AI – Frontend UX26</title>
+    <style>
+:root{--bg:#f6f4ef;--kort:#fff;--text:#1f2933;--dov:#5b6673;--linje:#d9d4c7;--ram:#2f5d8a;
+--gron:#1f7a4d;--gron-bg:#e3f4ea;--bla:#2f5d8a;--bla-bg:#e4eef8;--rod:#b23a3a;--rod-bg:#f9e5e5;--svart:#222;--svart-bg:#e8e8e8}
+*{box-sizing:border-box}body{margin:0;padding:24px 16px 64px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:var(--bg)}
+main{max-width:760px;margin:0 auto}h1{font-size:1.8rem;margin:0 0 4px}h2{font-size:1.35rem;margin:36px 0 8px;padding-top:12px;border-top:1px solid var(--linje)}h3{font-size:1.1rem;margin:20px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:26px}li{margin:4px 0}img{max-width:100%;height:auto;border:1px solid var(--linje);border-radius:8px;display:block;margin:8px 0 14px}
+img[src*="mobil"]{max-width:300px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;padding:1px 5px;border-radius:4px;background:#eeeae0}
+pre{position:relative;margin:8px 0 14px;padding:12px 14px;border-radius:8px;background:#1f2933;color:#f3f1ea;overflow:auto;font-size:.9rem;line-height:1.45}pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre button{position:absolute;top:6px;right:6px;font:inherit;font-size:.75rem;padding:3px 8px;border:1px solid #889;border-radius:6px;background:#2f3a46;color:#eee;cursor:pointer}pre button:hover{background:#3d4a58}
+blockquote{margin:0 0 12px;padding:8px 14px;border-left:4px solid var(--linje);background:var(--kort);border-radius:0 8px 8px 0;color:var(--dov)}
+table{border-collapse:collapse;margin:0 0 14px;width:100%}th,td{border:1px solid var(--linje);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--kort)}
+hr{border:0;border-top:1px solid var(--linje);margin:24px 0}
+details{margin:0 0 10px;border:1px solid var(--linje);border-radius:10px;background:var(--kort)}details>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;border-radius:10px}
+details>summary::-webkit-details-marker{display:none}details>summary::before{content:"▸";display:inline-block;width:1em;color:var(--dov)}details[open]>summary::before{content:"▾"}
+details>.inner{padding:4px 16px 8px;border-top:1px solid var(--linje)}
+details.gron>summary{background:var(--gron-bg);color:var(--gron)}details.bla>summary{background:var(--bla-bg);color:var(--bla)}details.rod>summary{background:var(--rod-bg);color:var(--rod)}details.svart>summary{background:var(--svart-bg);color:var(--svart)}
+.meta{color:var(--dov);margin:0 0 18px}.klar{padding:10px 14px;margin:14px 0 0;border-radius:8px;background:var(--kort);border:1px dashed var(--linje)}
+.valj{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;margin:0 0 18px;background:var(--kort);border:1px solid var(--linje);border-radius:10px}
+.valj span{color:var(--dov);margin-right:4px}.valj button{font:inherit;font-size:.9rem;padding:5px 12px;border:1px solid var(--linje);border-radius:999px;background:var(--bg);cursor:pointer}
+.valj button.aktiv{border-color:var(--ram);background:#eaf1f8;font-weight:600}
+nav.topp{font-size:.9rem;color:var(--dov);margin:0 0 14px}nav.topp a{color:var(--ram)}
+footer{margin-top:40px;color:var(--dov);font-size:.9rem;text-align:center}
+</style>
+  </head>
+  <body>
+    <main>
+      <nav class="topp"><a href="index.html">← Alla övningar</a></nav>
+<h1>Övning R9 · Koda med AI</h1>
+<p class="meta">Torsdag 3/12 · Eftermiddag · Vecka 49 · Kursmål KUN6, F6 · ca 30 min</p><div class="valj"><span>Visa nivå:</span><button type="button" data-niva="gron">🟢 Grön</button><button type="button" data-niva="bla">🔵 Blå</button><button type="button" data-niva="rod">🔴 Röd</button><button type="button" data-niva="alla">Alla</button><button type="button" data-niva="inga">Fäll ihop</button></div>
+<p><strong>Läs så här:</strong> Välj en nivå per etapp: 🟢 Grön ger dig varje steg, 🔵 Blå säger vad som behövs men inte koden, 🔴 Röd ger bara kravet. Etapperna är desamma på alla nivåer, så du kan byta nivå mellan etapperna (och mitt i om du fastnar). Varje etapp slutar med <em>Så vet du att etappen är klar</em>: kontrollera den innan du går vidare. Längst ner finns <em>Vanliga fel</em> och, om du vill ha mer, ⚫ Svart.</p>
+<p>I den här övningen skiljer sig nivåerna i hur färdig din fråga till AI:n är. AI-chattar svarar olika varje gång, så det finns ingen facitkod. Det som avgör om du är klar är kontrollerna under varje etapp.</p>
+<p><strong>Du bygger:</strong> Brädspelsklubben Tärningens startsida har fått ett fält där besökaren skriver sitt namn och en knapp, <strong>Säg hej</strong>. Du låter en AI-chatt skriva JavaScript-koden som gör att knappen hälsar: <em>Hej Sara! Välkommen till Tärningen.</em>, eller <em>Skriv ditt namn först.</em> om fältet är tomt. Sedan granskar du svaret med de fyra frågorna nedan, och gör om det tills det är din kod. Sist skriver du en rad i AI-loggen.</p>
+<img src="bilder/r9-slutbild.png" alt="Så kan det se ut när du är klar: Tärningens startsida med rubriken Säg hej, fältet Vad heter du? med namnet Sara, knappen Säg hej och under den texten Hej Sara! Välkommen till Tärningen." />
+<p><strong>Du behöver:</strong> mappen <code>ovningar</code> öppen i VS Code, Live Server och Chrome. Mappen <code>r9-start</code>: startfilerna ligger i Learnpoint, i övningens kursdel. En gratis AI-chatt i webbläsaren, till exempel ChatGPT, Gemini eller Claude (ingen av dem är bättre än de andra för det här). Vill du inte skapa ett konto gör du övningen tillsammans med en granne. Klipp 13 (koda med AI) sett.</p>
+<p><strong>Det AI kan hjälpa dig med:</strong> förklara kod och felmeddelanden på vanlig svenska · ge ett första utkast att utgå från · föreslå vad som kan vara fel när man klistrar in sin kod och felet.</p>
+<p><strong>Det du måste se upp med:</strong> den har fel och låter säker (hittar på egenskaper, blandar ihop namn) · den känner inte din sida (gissar klass- och id-namn och filnamn om du inte visar dem) · den använder sådant du inte kan förklara (då är koden inte din, och du kan inte laga den) · den missar tillgänglighet och det validatorn kräver om du inte ber om det. Klistra aldrig in personuppgifter eller sådant som inte är ditt.</p>
+<p><strong>De fyra frågorna till ett AI-svar:</strong></p>
+<ol><li>Fungerar det? Kör koden och titta i Console.</li><li>Kan jag förklara varje rad? Markera det du inte kan, och be AI:n förklara det eller skriva om med det du kan.</li><li>Passar det min sida? Jämför klassnamn, id:n och filnamn med din egen kod.</li><li>Fungerar det för alla? Tangentbord, skärmläsare, validatorn.</li></ol>
+<hr />
+<h2>Etapp 1 · Sidan och chatten</h2>
+<p><em>Varför:</em> du behöver se hur sidan ser ut innan AI:n har gjort något, så att du vet vad som är AI:ns.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>Hämta zip-filen med startfilerna från övningens kursdel i Learnpoint, packa upp den och dra mappen <code>r9-start</code> till <strong>OVNINGAR</strong> i VS Code.</li><li>Högerklicka på <code>index.html</code> under <code>r9-start</code> och välj <strong>Open with Live Server</strong>. Längst ner står rubriken <em>Säg hej</em>, ett fält och en knapp. Klicka på knappen: ingenting händer.</li><li>Öppna Console: Cmd+Option+J (Mac) eller Ctrl+Shift+J (Windows och Chromebook). Den är tom, bortsett från en rad från Live Server.</li><li>Öppna <code>index.html</code> i VS Code och läs raderna från <code>&lt;h2&gt;Säg hej&lt;/h2&gt;</code> och nedåt. Skriv upp, eller kom ihåg, tre saker: fältets <code>id</code>, knappens <code>class</code> och styckets <code>id</code> där hälsningen ska stå. Längre ner länkas <code>script.js</code>, som är tom.</li><li>Öppna en AI-chatt i en ny flik i Chrome.</li></ol>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Packa upp <code>r9-start</code>, öppna <code>index.html</code> med Live Server och Console. Läs HTML-koden för <em>Säg hej</em> och notera fältets id, knappens klass och styckets id. <code>script.js</code> är tom och länkad sist i <code>body</code>. Öppna en AI-chatt i en ny flik.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Ha sidan öppen med Live Server och Console, en AI-chatt i en annan flik, och vet vilka id:n och klasser som finns i <em>Säg hej</em>.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Knappen gör ingenting och Console visar inget rött. Du kan säga fältets id, knappens klass och styckets id utan att titta.</div>
+<h2>Etapp 2 · Be om koden</h2>
+<p><em>Varför:</em> ett första utkast är det AI är bra på, och du lär dig mer av att granska det än av att få det rätt direkt.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>Kopiera den här frågan, klistra in den i chatten och skicka:</li></ol>
+<pre><code class="lang-text">Jag har en webbsida för en brädspelsklubb. På sidan finns ett textfält där besökaren skriver sitt namn, och en knapp med texten Säg hej. När man klickar på knappen ska det stå "Hej Sara! Välkommen till Tärningen." under knappen, med namnet som besökaren skrev. Om fältet är tomt ska det i stället stå "Skriv ditt namn först." Skriv JavaScript-koden. Koden ska ligga i filen script.js.</code></pre>
+<ol start="2"><li>Läs svaret innan du kopierar något. Ofta får du både HTML och JavaScript, och en förklaring.</li><li>Kopiera bara JavaScript-koden och klistra in den i <code>script.js</code> i VS Code. Spara. Klistra inte in någon HTML från svaret än.</li></ol>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Fyll i luckorna och skicka:</p>
+<pre><code class="lang-text">Jag har en webbsida för ____. På sidan finns ____ och ____. När man klickar på knappen ska ____. Om fältet är tomt ska ____. Skriv JavaScript-koden. Koden ska ligga i filen ____.</code></pre>
+<p>Klistra in JavaScript-koden från svaret i <code>script.js</code> och spara. Ingen HTML än.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Skriv en egen fråga till AI:n som beskriver vad knappen ska göra med ett ifyllt och med ett tomt fält. Visa inte din HTML den här gången. Lägg JavaScript-koden från svaret i <code>script.js</code>.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> <code>script.js</code> innehåller AI:ns JavaScript och är sparad. Du har läst hela svaret och vet om det också föreslog HTML.</div>
+<h2>Etapp 3 · Fungerar det, och passar det min sida?</h2>
+<p><em>Varför:</em> AI:n har inte sett din sida, så den har gissat vad dina element heter.</p>
+<p>Här använder du fråga 1 och fråga 3. <code>null</code> i ett felmeddelande betyder att <code>querySelector</code> (eller något som liknar det) inte hittade elementet.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>Ladda om sidan, titta i Console och klicka på <strong>Säg hej</strong>, med och utan namn. Fungerar det? Står det något rött i Console? Läs i så fall typ, text och rad.</li><li>Jämför AI:ns kod med din HTML. Leta efter allt som står inom citattecken i AI:ns kod: id:n, klasser, filnamn. Stämmer de med de tre namnen du skrev upp i etapp 1?</li><li>Stämmer de inte: kopiera raderna från <code>&lt;h2&gt;Säg hej&lt;/h2&gt;</code> till och med <code>&lt;p id="greeting"&gt;&lt;/p&gt;</code> i <code>index.html</code>, och skicka det här i samma chatt, med din HTML inklistrad sist:</li></ol>
+<pre><code class="lang-text">Här är min HTML. Ändra JavaScript-koden så att den använder mina id:n och klassnamn, och ändra inget i HTML-koden:</code></pre>
+<ol start="4"><li>Byt ut koden i <code>script.js</code> mot det nya svaret, spara och prova igen.</li><li>Säger svaret att skriptet ska ligga i <code>head</code>, eller i en fil med ett annat namn än <code>script.js</code>: gör inte det. Din sida länkar redan <code>script.js</code> sist i <code>body</code>.</li></ol>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Prova knappen med och utan namn och läs Console. Jämför varje id, klass och filnamn i AI:ns kod med din HTML. Stämmer de inte: visa AI:n din HTML för <em>Säg hej</em> och be den använda dina namn utan att ändra HTML, eller ändra namnen i skriptet själv.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Få koden att fungera på din sida utan att ändra din HTML.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Med tomt fält står <em>Skriv ditt namn först.</em> under knappen, med ett namn står hälsningen med namnet. Console visar inget rött. Varje id och klass i skriptet finns i din <code>index.html</code>.</div>
+<h2>Etapp 4 · Kan jag förklara varje rad?</h2>
+<p><em>Varför:</em> allt du lämnar in ska du kunna förklara rad för rad, och kan du inte förklara en rad kan du inte heller laga den.</p>
+<p>AI-chattar använder ofta sådant som inte är med i kursen: <code>=&gt;</code> i stället för <code>function</code>, <code>getElementById</code> i stället för <code>querySelector</code>, text inom bakåtlutade citattecken (`<code> </code> `<code>) med </code>${…}<code> i, eller </code>innerHTML<code>. Det är inte fel, men det är inte ditt än. Använder svaret händelsen </code>"input"<code> i stället för </code>"click"` betyder det att koden körs vid varje tangenttryck, medan du skriver.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>Gå igenom <code>script.js</code> rad för rad och säg högt, eller till grannen, vad raden gör. Skriv <code>// ?</code> sist på varje rad du inte kan förklara.</li><li>Har du någon <code>// ?</code>: välj en rad och fråga i chatten, med raden inklistrad sist:</li></ol>
+<pre><code class="lang-text">Förklara den här raden för någon som precis har börjat med JavaScript. Svara på svenska med två eller tre meningar:</code></pre>
+<ol start="3"><li>Skriv sedan om hela koden med det du kan. Skicka:</li></ol>
+<pre><code class="lang-text">Skriv om koden så att den bara använder det här: const och let, function (inga pilfunktioner), document.querySelector, addEventListener, value, trim, textContent, if och else, och + för att sätta ihop text. Behåll mina id:n och klassnamn. Skriv en kommentar på svenska överst.</code></pre>
+<ol start="4"><li>Byt ut koden i <code>script.js</code>, spara och prova knappen igen. Ta bort dina <code>// ?</code> när du kan förklara raden.</li></ol>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Markera de rader du inte kan förklara. Be AI:n förklara dem, eller be den skriva om koden med bara det du lärt dig den här veckan: <code>function</code>, <code>querySelector</code>, <code>addEventListener</code>, <code>value</code>, <code>trim</code>, <code>textContent</code>, <code>if</code>/<code>else</code> och <code>+</code>. Prova att den fortfarande fungerar.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Varje rad i <code>script.js</code> ska du kunna förklara, och koden ska bara använda det som finns i veckans övningar.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Du kan peka på vilken rad som helst och säga vad den gör i en mening. Det finns ingen <code>=&gt;</code>, ingen <code>getElementById</code> och inget <code>innerHTML</code> kvar. Knappen fungerar fortfarande, och Console visar inget rött.</div>
+<h2>Etapp 5 · Fungerar det för alla?</h2>
+<p><em>Varför:</em> AI:n tänker sällan på tangentbord, skärmläsare och validatorn om du inte ber den.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li><strong>Tangentbord:</strong> klicka i adressfältet och tryck Tab tills fältet <em>Vad heter du?</em> är markerat. Skriv ett namn, tryck Tab en gång till så att knappen är markerad, och tryck Enter. Hälsningen ska visas.</li><li><strong>Skärmläsare:</strong> skicka den här frågan i chatten:</li></ol>
+<pre><code class="lang-text">Läser en skärmläsare upp texten som visas under knappen när man klickar? Vad behöver jag ändra i HTML-koden för att den ska göra det? Svara kort.</code></pre>
+<p>Föreslår AI:n <code>aria-live="polite"</code> eller <code>role="status"</code> på stycket med <code>id="greeting"</code>: det betyder att skärmläsaren läser upp texten i stycket när den ändras. Lägg till attributet i <code>index.html</code> och spara.</p>
+<ol start="3"><li><strong>Validatorn:</strong> gå till validator.w3.org, välj <em>Validate by File Upload</em> och ladda upp <code>index.html</code> från <code>r9-start</code>. Rätta det som står som <em>Error</em>.</li></ol>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Prova hela flödet med bara tangentbordet (Tab och Enter). Fråga AI:n om en skärmläsare läser upp hälsningen och vad som behövs i HTML för det, och lägg till det i stycket. Kör <code>index.html</code> genom HTML-validatorn.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Hälsningen ska fungera med bara tangentbordet, läsas upp av en skärmläsare när den visas, och sidan ska validera.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Du kan säga hej med bara Tab och Enter. Stycket med <code>id="greeting"</code> har ett attribut som gör att skärmläsare läser upp det. HTML-validatorn visar inga <em>Error</em>.</div>
+<h2>Etapp 6 · En rad i AI-loggen</h2>
+<p><em>Varför:</em> AI-loggen är en del av projektets inlämning, och det går fortare att skriva en rad nu än att minnas den i slutet.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>Öppna AI-loggen i ditt projekt.</li><li>Skriv en rad om den här övningen, i loggens fyra kolumner. Tabellen under den här listan visar hur en rad kan se ut.</li><li>Skriv om det som hände hos dig, inte om exemplet. Det är det som blev fel eller konstigt som är intressant.</li></ol>
+<table><thead><tr><th>Datum</th><th>Vad jag frågade eller lät AI göra</th><th>Vad som blev fel eller var konstigt</th><th>Vad jag ändrade eller lärde mig</th></tr></thead><tbody><tr><td>3/12</td><td>Bad om JavaScript för en hälsningsknapp i Övning R9</td><td>Koden letade efter id:n som inte fanns på min sida och använde pilfunktioner</td><td>Visade AI:n min HTML, bad den skriva om med function och querySelector, lade till aria-live</td></tr></tbody></table>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Skriv en rad i AI-loggen med kolumnerna <em>Datum · Vad jag frågade eller lät AI göra · Vad som blev fel eller var konstigt · Vad jag ändrade eller lärde mig</em>. Ta med minst en sak som de fyra frågorna hittade.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>En rad i AI-loggen om övningen, med alla fyra kolumnerna ifyllda.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> AI-loggen har en rad för i dag, och kolumnen <em>Vad som blev fel eller var konstigt</em> är inte tom.</div>
+<hr />
+<h2>⚫ Svart · Utöka (frivilligt, utan facit)</h2>
+<p>Be AI:n om samma sak igen i en ny chatt, men med en bättre fråga från början: visa din HTML, säg vilka delar av JavaScript du kan, och be om tillgänglighet direkt. Jämför de två svaren. Vad i frågan gjorde mest skillnad? Prova också att be AI:n förklara ett felmeddelande: lägg in ett stavfel med flit, klistra in felet från Console och raden det pekar på, och se om AI:n hittar rätt.</p>
+<h2>Vanliga fel</h2>
+<ul><li>**Console visar <code>Cannot read properties of null</code>:** AI:ns kod letar efter ett id eller en klass som inte finns på din sida. Jämför namnen inom citattecken med din HTML (fråga 3).</li><li><strong>Ingenting händer och Console är tom:</strong> koden ligger kanske inte i <code>script.js</code> under <code>r9-start</code>, eller så är filen inte sparad. Kontrollera också att du inte har klistrat in HTML, eller ett <code>&lt;script&gt;</code>-element, i <code>script.js</code>.</li><li><strong>AI:n har skrivit om din HTML också:</strong> behåll din egen <code>index.html</code> och be AI:n att bara ändra JavaScript-koden, så att den passar dina namn.</li></ul>
+</content>
+</invoke>
+      <footer>Frontend UX26 · STI · vecka 47–50</footer>
+    </main>
+    <script>
+const knappar=document.querySelectorAll('.valj button');
+function visa(niva){document.querySelectorAll('details[data-niva]').forEach(d=>{d.open = niva==='alla' ? true : (niva==='inga' ? false : d.dataset.niva===niva)});
+knappar.forEach(k=>k.classList.toggle('aktiv',k.dataset.niva===niva));try{localStorage.setItem('niva',niva)}catch(e){}}
+knappar.forEach(k=>k.addEventListener('click',()=>visa(k.dataset.niva)));
+let start='inga';try{start=localStorage.getItem('niva')||'inga'}catch(e){}if(knappar.length)visa(start);
+document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent='Kopiera';
+b.addEventListener('click',()=>{navigator.clipboard.writeText(p.querySelector('code').innerText).then(()=>{b.textContent='Kopierat';setTimeout(()=>b.textContent='Kopiera',1500)})});p.appendChild(b)});
+</script>
+  </body>
+</html>

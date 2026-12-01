@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Övning R7 · Formuläret säger till – Frontend UX26</title>
+    <style>
+:root{--bg:#f6f4ef;--kort:#fff;--text:#1f2933;--dov:#5b6673;--linje:#d9d4c7;--ram:#2f5d8a;
+--gron:#1f7a4d;--gron-bg:#e3f4ea;--bla:#2f5d8a;--bla-bg:#e4eef8;--rod:#b23a3a;--rod-bg:#f9e5e5;--svart:#222;--svart-bg:#e8e8e8}
+*{box-sizing:border-box}body{margin:0;padding:24px 16px 64px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:var(--bg)}
+main{max-width:760px;margin:0 auto}h1{font-size:1.8rem;margin:0 0 4px}h2{font-size:1.35rem;margin:36px 0 8px;padding-top:12px;border-top:1px solid var(--linje)}h3{font-size:1.1rem;margin:20px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:26px}li{margin:4px 0}img{max-width:100%;height:auto;border:1px solid var(--linje);border-radius:8px;display:block;margin:8px 0 14px}
+img[src*="mobil"]{max-width:300px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;padding:1px 5px;border-radius:4px;background:#eeeae0}
+pre{position:relative;margin:8px 0 14px;padding:12px 14px;border-radius:8px;background:#1f2933;color:#f3f1ea;overflow:auto;font-size:.9rem;line-height:1.45}pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre button{position:absolute;top:6px;right:6px;font:inherit;font-size:.75rem;padding:3px 8px;border:1px solid #889;border-radius:6px;background:#2f3a46;color:#eee;cursor:pointer}pre button:hover{background:#3d4a58}
+blockquote{margin:0 0 12px;padding:8px 14px;border-left:4px solid var(--linje);background:var(--kort);border-radius:0 8px 8px 0;color:var(--dov)}
+table{border-collapse:collapse;margin:0 0 14px;width:100%}th,td{border:1px solid var(--linje);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--kort)}
+hr{border:0;border-top:1px solid var(--linje);margin:24px 0}
+details{margin:0 0 10px;border:1px solid var(--linje);border-radius:10px;background:var(--kort)}details>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;border-radius:10px}
+details>summary::-webkit-details-marker{display:none}details>summary::before{content:"▸";display:inline-block;width:1em;color:var(--dov)}details[open]>summary::before{content:"▾"}
+details>.inner{padding:4px 16px 8px;border-top:1px solid var(--linje)}
+details.gron>summary{background:var(--gron-bg);color:var(--gron)}details.bla>summary{background:var(--bla-bg);color:var(--bla)}details.rod>summary{background:var(--rod-bg);color:var(--rod)}details.svart>summary{background:var(--svart-bg);color:var(--svart)}
+.meta{color:var(--dov);margin:0 0 18px}.klar{padding:10px 14px;margin:14px 0 0;border-radius:8px;background:var(--kort);border:1px dashed var(--linje)}
+.valj{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;margin:0 0 18px;background:var(--kort);border:1px solid var(--linje);border-radius:10px}
+.valj span{color:var(--dov);margin-right:4px}.valj button{font:inherit;font-size:.9rem;padding:5px 12px;border:1px solid var(--linje);border-radius:999px;background:var(--bg);cursor:pointer}
+.valj button.aktiv{border-color:var(--ram);background:#eaf1f8;font-weight:600}
+nav.topp{font-size:.9rem;color:var(--dov);margin:0 0 14px}nav.topp a{color:var(--ram)}
+footer{margin-top:40px;color:var(--dov);font-size:.9rem;text-align:center}
+</style>
+  </head>
+  <body>
+    <main>
+      <nav class="topp"><a href="index.html">← Alla övningar</a></nav>
+<h1>Övning R7 · Formuläret säger till</h1>
+<p class="meta">Torsdag 3/12 · Förmiddag · Vecka 49 · Kursmål F6, KUN5 · ca 45 min i två delar</p><div class="valj"><span>Visa nivå:</span><button type="button" data-niva="gron">🟢 Grön</button><button type="button" data-niva="bla">🔵 Blå</button><button type="button" data-niva="rod">🔴 Röd</button><button type="button" data-niva="alla">Alla</button><button type="button" data-niva="inga">Fäll ihop</button></div>
+<p><strong>Läs så här:</strong> Välj en nivå per etapp: 🟢 Grön ger dig varje steg, 🔵 Blå säger vad som behövs men inte koden, 🔴 Röd ger bara kravet. Etapperna är desamma på alla nivåer, så du kan byta nivå mellan etapperna (och mitt i om du fastnar). Varje etapp slutar med <em>Så vet du att etappen är klar</em>: kontrollera den innan du går vidare. Längst ner finns <em>Vanliga fel</em> och, om du vill ha mer, ⚫ Svart.</p>
+<p><strong>Du bygger:</strong> Fotoklubben Bländarens anmälan, samma sida som i Övning T6, tar i dag emot vad som helst. Du gör så att formuläret säger till när något saknas: ett tomt namn, en e-postadress utan @ eller ett antal som inte går. Felmeddelandena är dina egna, på svenska, och syns direkt under det fält de gäller. När allt är rätt ifyllt visas en bekräftelse under formuläret. Etapp 1–3 gör du i första passet, etapp 4–6 i nästa.</p>
+<img src="bilder/r7-slutbild-fel.png" alt="Slutbild: formuläret efter ett klick på Skicka anmälan med tomma fält. Under Namn står Skriv ditt namn, under E-post Skriv en e-postadress med @ och under Hur många kommer ni? Skriv hur många ni är, från 1 till 5, alla i rött" />
+<img src="bilder/r7-slutbild-bekraftelse.png" alt="Slutbild: formuläret ifyllt med Anna, anna@example.se och 2. Inga röda texter, och under formuläret en vit ruta med texten Tack Anna! Du är anmäld. Vi mejlar mer information till anna@example.se." />
+<p><strong>Du behöver:</strong> mappen <code>ovningar</code> öppen i VS Code, Live Server och Chrome. Mappen <code>r7-start</code>: startfilerna ligger i Learnpoint, i övningens kursdel. Den är Fotoklubbens anmälan med alla fält under varandra, plus en tom <code>script.js</code> som redan är länkad sist i <code>body</code> på båda sidorna. Klipp 11 (villkor och formulärkontroll) sett.</p>
+<p>VS Code lägger själv till <code>)</code>, <code>}</code>, <code>"</code> och sluttaggar när du skriver den första halvan. Skriv bara det som saknas, så att det inte blir dubbelt.</p>
+<hr />
+<h2>Etapp 1 · Formuläret får ett id och ett gömt felmeddelande</h2>
+<p><em>Varför:</em> JavaScript ska kunna hitta formuläret, och felmeddelandet ska finnas på sidan från början, gömt tills det behövs.</p>
+<p>Webbläsaren har en egen kontroll för <code>required</code>: en liten bubbla på webbläsarens språk och i webbläsarens utseende. Attributet <code>novalidate</code> på <code>form</code> ber webbläsaren låta bli, eftersom du gör kontrollen själv. Felmeddelandet är ett vanligt stycke med två klasser: <code>error-message</code> ger det röd fet text, och <code>hidden</code> gömmer det. Senare tar JavaScript bort och sätter tillbaka <code>hidden</code>.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>Hämta zip-filen med startfilerna från övningens kursdel i Learnpoint och packa upp den. På Mac dubbelklickar du på zip-filen. På Windows högerklickar du på den och väljer <strong>Extrahera alla</strong> (Extract All).</li><li>Dra mappen <code>r7-start</code> från Finder (Mac) eller Utforskaren (Windows) och släpp den på <strong>OVNINGAR</strong> i filpanelen i VS Code.</li><li>Högerklicka på <code>signup.html</code> under <code>r7-start</code> och välj <strong>Open with Live Server</strong>. Klicka på <strong>Skicka anmälan</strong> utan att fylla i något. Chrome visar en egen liten bubbla vid <em>Namn</em>. Den är webbläsarens, inte din.</li><li>Öppna <code>signup.html</code> i VS Code. På rad 23 står <code>&lt;form&gt;</code>. Ändra den raden till:</li></ol>
+<pre><code class="lang-html">      &lt;form id="signup-form" novalidate&gt;</code></pre>
+<ol start="5"><li>Spara och klicka på <strong>Skicka anmälan</strong> igen. Nu kommer ingen bubbla. Sidan laddas om i stället, och adressen slutar med ett <code>?</code>. Formuläret skickas, men det finns ingen som tar emot det.</li><li>Klicka sist på rad 27, den <code>&lt;/p&gt;</code> som avslutar fältet <em>Namn</em>. Tryck Enter och skriv:</li></ol>
+<pre><code class="lang-html">        &lt;p class="error-message" id="name-error"&gt;Skriv ditt namn.&lt;/p&gt;</code></pre>
+<p>När du skriver <code>&gt;</code> efter <code>id="name-error"</code> lägger VS Code till <code>&lt;/p&gt;</code>. Skriv texten, så hamnar den mellan.</p>
+<ol start="7"><li>Spara. Texten <em>Skriv ditt namn.</em> syns under namnfältet, i vanlig svart text.</li><li>Öppna <code>style.css</code>. Klicka allra sist i filen, efter den <code>}</code> som avslutar regeln <code>.buttons</code>, tryck Enter två gånger och skriv:</li></ol>
+<pre><code class="lang-css">.error-message {
+  color: #b3261e;
+  font-weight: bold;
+}
+
+.hidden {
+  display: none;
+}</code></pre>
+<ol start="9"><li>Spara. Texten är nu röd och fet.</li><li>Gå tillbaka till <code>signup.html</code> och lägg till ordet <code>hidden</code> i stycket, med ett mellanslag efter <code>error-message</code>, så att rad 28 blir:</li></ol>
+<pre><code class="lang-html">        &lt;p class="error-message hidden" id="name-error"&gt;Skriv ditt namn.&lt;/p&gt;</code></pre>
+<ol start="11"><li>Spara. Texten är borta från sidan. Högerklicka där den stod och välj <strong>Inspektera</strong>: i Elements ser du stycket, med båda klasserna.</li></ol>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Packa upp startfilerna från Learnpoint, lägg <code>r7-start</code> i <code>ovningar</code> och öppna <code>signup.html</code> med Live Server. Prova att skicka formuläret tomt och se webbläsarens bubbla. Ge <code>form</code> attributet <code>id</code> med värdet <code>signup-form</code> och attributet <code>novalidate</code> (utan värde). Lägg ett eget stycke direkt efter stycket med fältet Namn, med klasserna <code>error-message</code> och <code>hidden</code>, id:t <code>name-error</code> och texten <em>Skriv ditt namn.</em> I <code>style.css</code>, sist: en regel för <code>.error-message</code> med röd färg (<code>#b3261e</code>) och fet stil, och en regel för <code>.hidden</code> med <code>display: none</code>.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Formuläret ska ha id:t <code>signup-form</code> och be webbläsaren låta bli sin egen kontroll. Direkt under fältet Namn ska det finnas ett gömt felmeddelande, <em>Skriv ditt namn.</em>, med id:t <code>name-error</code>, som blir rött och fett när det visas. Gömt och synligt styrs bara av klassen <code>hidden</code>.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Klickar du på Skicka anmälan med tomma fält kommer ingen bubbla, sidan laddas bara om. Texten <em>Skriv ditt namn.</em> syns inte på sidan, men i Elements står <code>&lt;p class="error-message hidden" id="name-error"&gt;</code> direkt efter namnfältets <code>&lt;/p&gt;</code>.</div>
+<h2>Etapp 2 · Lyssna på när formuläret skickas</h2>
+<p><em>Varför:</em> kontrollen ska köras när besökaren skickar formuläret, och sidan får inte laddas om, för då försvinner allt.</p>
+<p>Händelsen heter <code>submit</code> och händer när formuläret skickas, med knappen eller med Enter i ett fält. Du lyssnar på formuläret, inte på knappen. Funktionen får en parameter, <code>event</code>, med information om händelsen. <code>event.preventDefault()</code> betyder "gör inte det du brukar göra", och det webbläsaren brukar göra är att skicka formuläret och ladda om sidan.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>Öppna <code>script.js</code> under <code>r7-start</code>. Den är tom. Skriv:</li></ol>
+<pre><code class="lang-js">// Anmälan: kontrollera fälten innan anmälan skickas
+const form = document.querySelector("#signup-form");
+
+form.addEventListener("submit", function (event) {
+  console.log("Anmälan skickad");
+});</code></pre>
+<ol start="2"><li>Spara och öppna Console i Chrome: Cmd+Option+J (Mac) eller Ctrl+Shift+J (Windows och Chromebook).</li><li>Skriv något i <em>Namn</em> och klicka på <strong>Skicka anmälan</strong>. Texten <em>Anmälan skickad</em> blinkar till i Console och försvinner, och det du skrev i <em>Namn</em> är borta: sidan laddades om.</li><li>Klicka sist på raden <code>form.addEventListener("submit", function (event) {</code>, tryck Enter och skriv <code>event.preventDefault();</code>, så att koden blir:</li></ol>
+<pre><code class="lang-js">// Anmälan: kontrollera fälten innan anmälan skickas
+const form = document.querySelector("#signup-form");
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  console.log("Anmälan skickad");
+});</code></pre>
+<ol start="5"><li>Spara, skriv något i <em>Namn</em> och klicka på <strong>Skicka anmälan</strong>. Nu står <em>Anmälan skickad</em> kvar i Console, och namnet ligger kvar i fältet. Klickar du flera gånger står en siffra framför raden, så många gånger har den skrivits ut.</li></ol>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>I <code>script.js</code>: hitta formuläret med <code>querySelector</code> och id:t, i en <code>const</code> som heter <code>form</code>. Lyssna på händelsen <code>submit</code> med <code>addEventListener</code> och en <code>function</code> med parametern <code>event</code>. Skriv ut en text med <code>console.log</code> i funktionen och prova. Lägg sedan <code>event.preventDefault();</code> först i funktionen och prova igen.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>När formuläret skickas ska en text skrivas ut i Console, och sidan ska inte laddas om.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Du klickar på Skicka anmälan, texten står kvar i Console och det du skrivit i fälten ligger kvar. Console visar inget rött på <code>signup.html</code>. Öppnar du startsidan visar Console ett rött fel: det är väntat, och du rättar det i etapp 6.</div>
+<h2>Etapp 3 · Kontrollera namnet</h2>
+<p><em>Varför:</em> det här är själva kontrollen: om fältet är tomt visas felet, annars göms det.</p>
+<p><code>if (villkor) { … } else { … }</code> betyder: om villkoret stämmer, gör det första, annars det andra. <code>nameInput.value</code> är texten som står i fältet. <code>.trim()</code> tar bort mellanslag i början och slutet, så att ett namn som bara är mellanslag räknas som tomt. <code>===</code> betyder "är exakt lika med", och <code>""</code> är en tom text. Variablerna för fält slutar på <code>Input</code> och för felmeddelanden på <code>Error</code>.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>Klicka sist på rad 2 i <code>script.js</code>, raden med <code>const form</code>, tryck Enter och skriv:</li></ol>
+<pre><code class="lang-js">const nameInput = document.querySelector("#name");
+const nameError = document.querySelector("#name-error");</code></pre>
+<ol start="2"><li>Markera hela raden <code>console.log("Anmälan skickad");</code> och skriv i stället:</li></ol>
+<pre><code class="lang-js">  if (nameInput.value.trim() === "") {
+    nameError.classList.remove("hidden");
+  } else {
+    nameError.classList.add("hidden");
+  }</code></pre>
+<ol start="3"><li>Spara. Hela <code>script.js</code> ser nu ut så här:</li></ol>
+<pre><code class="lang-js">// Anmälan: kontrollera fälten innan anmälan skickas
+const form = document.querySelector("#signup-form");
+const nameInput = document.querySelector("#name");
+const nameError = document.querySelector("#name-error");
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  if (nameInput.value.trim() === "") {
+    nameError.classList.remove("hidden");
+  } else {
+    nameError.classList.add("hidden");
+  }
+});</code></pre>
+<ol start="4"><li>Klicka på <strong>Skicka anmälan</strong> med tomt namn: <em>Skriv ditt namn.</em> syns i rött. Skriv ditt namn och klicka igen: felet försvinner. Skriv bara några mellanslag och klicka: felet syns igen.</li></ol>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Hitta fältet <code>#name</code> och felstycket <code>#name-error</code>, i variablerna <code>nameInput</code> och <code>nameError</code>. Byt ut <code>console.log</code> mot en <code>if</code>/<code>else</code>: om <code>nameInput.value.trim()</code> är exakt lika med en tom text tar du bort klassen <code>hidden</code> från felstycket med <code>classList.remove</code>, annars lägger du till den med <code>classList.add</code>.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>När formuläret skickas med tomt namn, eller med bara mellanslag, ska <em>Skriv ditt namn.</em> visas. När namnet är ifyllt ska det döljas igen.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Tomt namn eller bara mellanslag ger <em>Skriv ditt namn.</em> i rött. Ett ifyllt namn tar bort felet. Console visar inget rött på <code>signup.html</code>.</div>
+<h2>Etapp 4 · E-postadressen</h2>
+<p><em>Varför:</em> en e-postadress utan @ kan ingen svara på.</p>
+<p><code>.includes("@")</code> frågar om texten innehåller ett @, och svaret är <code>true</code> eller <code>false</code>. Här står det rätta fallet först: om adressen har ett @ göms felet, annars visas det.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>I <code>signup.html</code>: rad 32 är den <code>&lt;/p&gt;</code> som avslutar fältet <em>E-post</em>. Klicka sist på den, tryck Enter och skriv på en rad:</li></ol>
+<pre><code class="lang-html">        &lt;p class="error-message hidden" id="email-error"&gt;Skriv en e-postadress med @.&lt;/p&gt;</code></pre>
+<ol start="2"><li>Spara. Prettier delar stycket på tre rader, eftersom det blev för långt:</li></ol>
+<pre><code class="lang-html">        &lt;p class="error-message hidden" id="email-error"&gt;
+          Skriv en e-postadress med @.
+        &lt;/p&gt;</code></pre>
+<ol start="3"><li>I <code>script.js</code>: klicka sist på raden <code>const nameInput …</code>, tryck Enter och skriv:</li></ol>
+<pre><code class="lang-js">const emailInput = document.querySelector("#email");</code></pre>
+<ol start="4"><li>Klicka sist på raden <code>const nameError …</code>, tryck Enter och skriv:</li></ol>
+<pre><code class="lang-js">const emailError = document.querySelector("#email-error");</code></pre>
+<ol start="5"><li>Klicka efter den <code>}</code> som avslutar namnets <code>else</code>, tryck Enter två gånger och skriv:</li></ol>
+<pre><code class="lang-js">  if (emailInput.value.includes("@")) {
+    emailError.classList.add("hidden");
+  } else {
+    emailError.classList.remove("hidden");
+  }</code></pre>
+<ol start="6"><li>Spara. Hela <code>script.js</code>:</li></ol>
+<pre><code class="lang-js">// Anmälan: kontrollera fälten innan anmälan skickas
+const form = document.querySelector("#signup-form");
+const nameInput = document.querySelector("#name");
+const emailInput = document.querySelector("#email");
+const nameError = document.querySelector("#name-error");
+const emailError = document.querySelector("#email-error");
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  if (nameInput.value.trim() === "") {
+    nameError.classList.remove("hidden");
+  } else {
+    nameError.classList.add("hidden");
+  }
+
+  if (emailInput.value.includes("@")) {
+    emailError.classList.add("hidden");
+  } else {
+    emailError.classList.remove("hidden");
+  }
+});</code></pre>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Lägg ett felstycke med id:t <code>email-error</code> och texten <em>Skriv en e-postadress med @.</em> direkt efter stycket med fältet E-post, gömt med <code>hidden</code>. I skriptet: hitta <code>#email</code> och <code>#email-error</code> i <code>emailInput</code> och <code>emailError</code>. Lägg en ny <code>if</code>/<code>else</code> efter namnets: villkoret är <code>emailInput.value.includes("@")</code>, och då ska felet döljas, annars visas.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>En e-postadress utan @, eller en tom, ska ge <em>Skriv en e-postadress med @.</em> direkt under e-postfältet. En adress med @ ska inte ge något fel.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Tomma fält ger två röda rader. <code>anna.example.se</code> ger e-postfelet, <code>anna@example.se</code> tar bort det. Namnkontrollen fungerar som förut.</div>
+<h2>Etapp 5 · Antalet</h2>
+<p><em>Varför:</em> ett tal ska kontrolleras som ett tal, och Fotoklubben tar emot från 1 till 5 personer per anmälan.</p>
+<p><code>.value</code> är alltid text, också i ett fält med <code>type="number"</code>. <code>Number()</code> gör text till tal: <code>Number("3")</code> blir talet 3, och ett tomt fält blir 0. <code>&gt;=</code> betyder "större än eller lika med" och <code>&lt;=</code> "mindre än eller lika med". <code>&amp;&amp;</code> betyder "och": hela villkoret stämmer bara om båda delarna stämmer.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>I <code>signup.html</code>: rad 43 är den <code>&lt;/p&gt;</code> som avslutar fältet <em>Hur många kommer ni?</em>. Klicka sist på den, tryck Enter och skriv på en rad (Prettier delar den när du sparar):</li></ol>
+<pre><code class="lang-html">        &lt;p class="error-message hidden" id="count-error"&gt;Skriv hur många ni är, från 1 till 5.&lt;/p&gt;</code></pre>
+<ol start="2"><li>I <code>script.js</code>: klicka sist på raden <code>const emailInput …</code>, tryck Enter och skriv <code>const countInput = document.querySelector("#count");</code>. Klicka sist på raden <code>const emailError …</code>, tryck Enter och skriv <code>const countError = document.querySelector("#count-error");</code>.</li><li>Klicka efter den <code>}</code> som avslutar e-postens <code>else</code>, tryck Enter två gånger och skriv:</li></ol>
+<pre><code class="lang-js">  const count = Number(countInput.value);
+
+  if (count &gt;= 1 &amp;&amp; count &lt;= 5) {
+    countError.classList.add("hidden");
+  } else {
+    countError.classList.remove("hidden");
+  }</code></pre>
+<ol start="4"><li>Spara och prova: tomt fält, <code>0</code>, <code>6</code> och <code>2</code>. Bara <code>2</code> ska klara sig utan fel.</li></ol>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Ett tredje felstycke, <code>count-error</code>, med texten <em>Skriv hur många ni är, från 1 till 5.</em>, direkt efter stycket med fältet för antal. I skriptet: <code>countInput</code> och <code>countError</code>. Gör fältets text till ett tal med <code>Number()</code> och spara det i en <code>const</code> som heter <code>count</code>. Villkoret: <code>count</code> ska vara större än eller lika med 1 och mindre än eller lika med 5, ihopsatt med <code>&amp;&amp;</code>.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Antalet ska vara ett tal från 1 till 5. Allt annat, också ett tomt fält, ska ge <em>Skriv hur många ni är, från 1 till 5.</em> direkt under fältet för antal.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Tomt, <code>0</code> och <code>6</code> ger antalsfelet. <code>1</code>, <code>2</code> och <code>5</code> ger inget. Med tomma fält syns nu tre röda rader, som i den första slutbilden.</div>
+<h2>Etapp 6 · Bekräftelsen, och startsidan</h2>
+<p><em>Varför:</em> besökaren ska få veta när anmälan gick igenom, och skriptet får inte ge fel på sidor som inte har något formulär.</p>
+<p><code>let allOk = true;</code> är en variabel som får ändras (därför <code>let</code>, inte <code>const</code>). Den börjar som <code>true</code>, och varje kontroll som hittar ett fel sätter den till <code>false</code>. Sist frågar skriptet: är allt fortfarande okej? Då visas bekräftelsen, med en text som byggs ihop med <code>+</code>.</p>
+<p>Samma <code>script.js</code> är länkad från startsidan, och där finns inget formulär. <code>querySelector</code> hittar då inget och ger <code>null</code>, "ingenting", och <code>null.addEventListener</code> blir ett rött fel. <code>if (form) { … }</code> betyder "om formuläret finns", och då körs koden bara på sidan som har det.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>I <code>signup.html</code>: rad 64 är <code>&lt;/form&gt;</code>. Klicka sist på den, tryck Enter och skriv:</li></ol>
+<pre><code class="lang-html">      &lt;p class="confirmation hidden" id="confirmation"&gt;&lt;/p&gt;</code></pre>
+<ol start="2"><li>I <code>style.css</code>, allra sist:</li></ol>
+<pre><code class="lang-css">.confirmation {
+  max-width: 36rem;
+  padding: 16px 24px;
+  background-color: #ffffff;
+  border: 2px solid #1f4e79;
+  border-radius: 8px;
+}</code></pre>
+<p>Det spelar ingen roll att <code>.hidden</code> står före. Varken <code>.error-message</code> eller <code>.confirmation</code> sätter <code>display</code>, så <code>.hidden</code> bestämmer ensam om stycket syns.</p>
+<ol start="3"><li>I <code>script.js</code>: klicka sist på raden <code>const countError …</code>, tryck Enter och skriv <code>const confirmation = document.querySelector("#confirmation");</code>.</li><li>Klicka sist på raden <code>event.preventDefault();</code>, tryck Enter två gånger och skriv <code>let allOk = true;</code>.</li><li>Lägg till raden <code>allOk = false;</code> under varje <code>classList.remove("hidden");</code> som visar ett fel, alltså tre gånger.</li><li>Klicka efter den <code>}</code> som avslutar antalets <code>else</code>, tryck Enter två gånger och skriv:</li></ol>
+<pre><code class="lang-js">  if (allOk) {
+    confirmation.textContent =
+      "Tack " +
+      nameInput.value.trim() +
+      "! Du är anmäld. Vi mejlar mer information till " +
+      emailInput.value +
+      ".";
+    confirmation.classList.remove("hidden");
+  } else {
+    confirmation.classList.add("hidden");
+  }</code></pre>
+<p>Du kan skriva tilldelningen på en rad. Prettier delar den på flera när du sparar.</p>
+<ol start="7"><li>Spara och fyll i allt rätt: bekräftelsen syns. Töm namnet och skicka igen: bekräftelsen försvinner och felet syns.</li><li>Klicka på <strong>Start</strong> i menyn och titta i Console: <code>Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')</code>, och till höger <code>script.js:11</code>.</li><li>Tillbaka i <code>script.js</code>: klicka sist på rad 2, raden med <code>const form</code>, tryck Enter två gånger och skriv <code>if (form) {</code>. Tar VS Code med en <code>}</code> direkt efter, ta bort den. Klicka allra sist i filen, efter <code>});</code>, tryck Enter och skriv <code>}</code>.</li><li>Spara. Prettier flyttar in allt mellan <code>if (form) {</code> och den sista <code>}</code> ett steg. Hela <code>script.js</code>:</li></ol>
+<pre><code class="lang-js">// Anmälan: kontrollera fälten innan anmälan skickas
+const form = document.querySelector("#signup-form");
+
+if (form) {
+  const nameInput = document.querySelector("#name");
+  const emailInput = document.querySelector("#email");
+  const countInput = document.querySelector("#count");
+  const nameError = document.querySelector("#name-error");
+  const emailError = document.querySelector("#email-error");
+  const countError = document.querySelector("#count-error");
+  const confirmation = document.querySelector("#confirmation");
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    let allOk = true;
+
+    if (nameInput.value.trim() === "") {
+      nameError.classList.remove("hidden");
+      allOk = false;
+    } else {
+      nameError.classList.add("hidden");
+    }
+
+    if (emailInput.value.includes("@")) {
+      emailError.classList.add("hidden");
+    } else {
+      emailError.classList.remove("hidden");
+      allOk = false;
+    }
+
+    const count = Number(countInput.value);
+
+    if (count &gt;= 1 &amp;&amp; count &lt;= 5) {
+      countError.classList.add("hidden");
+    } else {
+      countError.classList.remove("hidden");
+      allOk = false;
+    }
+
+    if (allOk) {
+      confirmation.textContent =
+        "Tack " +
+        nameInput.value.trim() +
+        "! Du är anmäld. Vi mejlar mer information till " +
+        emailInput.value +
+        ".";
+      confirmation.classList.remove("hidden");
+    } else {
+      confirmation.classList.add("hidden");
+    }
+  });
+}</code></pre>
+<ol start="11"><li>Ladda om startsidan. Console är tom.</li></ol>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Lägg ett tomt stycke efter <code>&lt;/form&gt;</code> med klasserna <code>confirmation</code> och <code>hidden</code> och id:t <code>confirmation</code>, och ge <code>.confirmation</code> en ram, padding och vit bakgrund i CSS (inte <code>display</code>). I skriptet: hitta stycket. Först i funktionen, efter <code>preventDefault</code>: <code>let allOk = true;</code>. Sätt <code>allOk</code> till <code>false</code> i varje gren som visar ett fel. Sist i funktionen: om <code>allOk</code>, sätt bekräftelsens <code>textContent</code> till en text byggd med <code>+</code> av namnet och e-postadressen, och ta bort <code>hidden</code>; annars lägg till <code>hidden</code>. Titta sedan på startsidan i Console, och lägg <code>if (form) { … }</code> runt all kod efter raden med <code>const form</code>.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>När allt är rätt ifyllt ska en bekräftelse med namnet och e-postadressen visas under formuläret. Finns minst ett fel ska bekräftelsen inte synas. Skriptet ska inte ge något fel i Console på startsidan, som saknar formulär.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Formuläret beter sig som i båda slutbilderna. Rättar du ett fel och skickar igen försvinner just det felet. Console är tom både på <code>signup.html</code> och på startsidan.</div>
+<hr />
+<h2>⚫ Svart · Utöka (frivilligt, utan facit)</h2>
+<p>Två saker att prova. Lägg attributet <code>role="alert"</code> på felstyckena: då läser en skärmläsare upp felet i samma stund som det visas. Fråga dig sedan vad som händer om alla tre visas samtidigt. Skriv också en egen funktion som gör det som upprepas i varje kontroll, till exempel <code>checkField(error, ok)</code>, som visar eller döljer felstycket beroende på om <code>ok</code> är <code>true</code> eller <code>false</code> och lämnar tillbaka <code>ok</code> med <code>return</code>. Hur kort kan du få varje kontroll?</p>
+<h2>Vanliga fel</h2>
+<ul><li><strong>Sidan laddas om när du klickar, och felmeddelandet blinkar bara till:</strong> <code>event.preventDefault();</code> saknas eller är felstavat. Det kan också vara att skriptet stannade på ett fel innan lyssnaren kom till: ladda om sidan och titta i Console innan du klickar.</li><li>**Console visar <code>Cannot read properties of null (reading 'classList')</code>:** ett <code>querySelector</code> hittade inget. Jämför id:t i skriptet med id:t i HTML, tecken för tecken, och kontrollera att det står <code>#</code> först.</li><li><strong>Felmeddelandet syns från början, eller syns aldrig:</strong> ordet <code>hidden</code> saknas i stycket i HTML, regeln <code>.hidden</code> är felstavad i CSS, eller så har du bytt plats på <code>remove</code> och <code>add</code>. Läs grenen högt: "om fältet är tomt, ta bort <code>hidden</code>".</li></ul>
+</content>
+</invoke>
+      <footer>Frontend UX26 · STI · vecka 47–50</footer>
+    </main>
+    <script>
+const knappar=document.querySelectorAll('.valj button');
+function visa(niva){document.querySelectorAll('details[data-niva]').forEach(d=>{d.open = niva==='alla' ? true : (niva==='inga' ? false : d.dataset.niva===niva)});
+knappar.forEach(k=>k.classList.toggle('aktiv',k.dataset.niva===niva));try{localStorage.setItem('niva',niva)}catch(e){}}
+knappar.forEach(k=>k.addEventListener('click',()=>visa(k.dataset.niva)));
+let start='inga';try{start=localStorage.getItem('niva')||'inga'}catch(e){}if(knappar.length)visa(start);
+document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent='Kopiera';
+b.addEventListener('click',()=>{navigator.clipboard.writeText(p.querySelector('code').innerText).then(()=>{b.textContent='Kopierat';setTimeout(()=>b.textContent='Kopiera',1500)})});p.appendChild(b)});
+</script>
+  </body>
+</html>

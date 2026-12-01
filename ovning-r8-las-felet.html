@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Övning R8 · Läs felet – Frontend UX26</title>
+    <style>
+:root{--bg:#f6f4ef;--kort:#fff;--text:#1f2933;--dov:#5b6673;--linje:#d9d4c7;--ram:#2f5d8a;
+--gron:#1f7a4d;--gron-bg:#e3f4ea;--bla:#2f5d8a;--bla-bg:#e4eef8;--rod:#b23a3a;--rod-bg:#f9e5e5;--svart:#222;--svart-bg:#e8e8e8}
+*{box-sizing:border-box}body{margin:0;padding:24px 16px 64px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:var(--bg)}
+main{max-width:760px;margin:0 auto}h1{font-size:1.8rem;margin:0 0 4px}h2{font-size:1.35rem;margin:36px 0 8px;padding-top:12px;border-top:1px solid var(--linje)}h3{font-size:1.1rem;margin:20px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:26px}li{margin:4px 0}img{max-width:100%;height:auto;border:1px solid var(--linje);border-radius:8px;display:block;margin:8px 0 14px}
+img[src*="mobil"]{max-width:300px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;padding:1px 5px;border-radius:4px;background:#eeeae0}
+pre{position:relative;margin:8px 0 14px;padding:12px 14px;border-radius:8px;background:#1f2933;color:#f3f1ea;overflow:auto;font-size:.9rem;line-height:1.45}pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre button{position:absolute;top:6px;right:6px;font:inherit;font-size:.75rem;padding:3px 8px;border:1px solid #889;border-radius:6px;background:#2f3a46;color:#eee;cursor:pointer}pre button:hover{background:#3d4a58}
+blockquote{margin:0 0 12px;padding:8px 14px;border-left:4px solid var(--linje);background:var(--kort);border-radius:0 8px 8px 0;color:var(--dov)}
+table{border-collapse:collapse;margin:0 0 14px;width:100%}th,td{border:1px solid var(--linje);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--kort)}
+hr{border:0;border-top:1px solid var(--linje);margin:24px 0}
+details{margin:0 0 10px;border:1px solid var(--linje);border-radius:10px;background:var(--kort)}details>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;border-radius:10px}
+details>summary::-webkit-details-marker{display:none}details>summary::before{content:"▸";display:inline-block;width:1em;color:var(--dov)}details[open]>summary::before{content:"▾"}
+details>.inner{padding:4px 16px 8px;border-top:1px solid var(--linje)}
+details.gron>summary{background:var(--gron-bg);color:var(--gron)}details.bla>summary{background:var(--bla-bg);color:var(--bla)}details.rod>summary{background:var(--rod-bg);color:var(--rod)}details.svart>summary{background:var(--svart-bg);color:var(--svart)}
+.meta{color:var(--dov);margin:0 0 18px}.klar{padding:10px 14px;margin:14px 0 0;border-radius:8px;background:var(--kort);border:1px dashed var(--linje)}
+.valj{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;margin:0 0 18px;background:var(--kort);border:1px solid var(--linje);border-radius:10px}
+.valj span{color:var(--dov);margin-right:4px}.valj button{font:inherit;font-size:.9rem;padding:5px 12px;border:1px solid var(--linje);border-radius:999px;background:var(--bg);cursor:pointer}
+.valj button.aktiv{border-color:var(--ram);background:#eaf1f8;font-weight:600}
+nav.topp{font-size:.9rem;color:var(--dov);margin:0 0 14px}nav.topp a{color:var(--ram)}
+footer{margin-top:40px;color:var(--dov);font-size:.9rem;text-align:center}
+</style>
+  </head>
+  <body>
+    <main>
+      <nav class="topp"><a href="index.html">← Alla övningar</a></nav>
+<h1>Övning R8 · Läs felet</h1>
+<p class="meta">Torsdag 3/12 · Förmiddag · Vecka 49 · Kursmål KOM5, F6 · ca 20 min</p><div class="valj"><span>Visa nivå:</span><button type="button" data-niva="gron">🟢 Grön</button><button type="button" data-niva="bla">🔵 Blå</button><button type="button" data-niva="rod">🔴 Röd</button><button type="button" data-niva="alla">Alla</button><button type="button" data-niva="inga">Fäll ihop</button></div>
+<p><strong>Läs så här:</strong> Välj en nivå per etapp: 🟢 Grön ger dig varje steg, 🔵 Blå säger vad som behövs men inte koden, 🔴 Röd ger bara kravet. Etapperna är desamma på alla nivåer, så du kan byta nivå mellan etapperna (och mitt i om du fastnar). Varje etapp slutar med <em>Så vet du att etappen är klar</em>: kontrollera den innan du går vidare. Längst ner finns <em>Vanliga fel</em> och, om du vill ha mer, ⚫ Svart.</p>
+<p>I den här övningen pekar 🟢 Grön ut var du ska titta, men den säger inte vad felet är. Det är det du tränar.</p>
+<p><strong>Du bygger:</strong> Pannkaksreceptet har fått en portionsräknare: du skriver hur många vuxna och barn som ska äta, klickar på <strong>Räkna om</strong>, och sidan räknar ut hur mycket mjöl, mjölk och ägg du behöver. Men skriptet har <strong>fyra fel</strong>, och de visar sig ett i taget. För varje fel gör du samma sak: läs felet, klicka dig till raden, rätta i VS Code, ladda om. Det sista felet ger inget rött alls, och det hittar du med en <em>breakpoint</em>.</p>
+<img src="bilder/r8-slutbild.png" alt="Slutbild: receptsidan med 3 vuxna och 2 barn ifyllt, och under knappen Räkna om står Till 5 personer: 5 dl vetemjöl, 10 dl mjölk och 5 ägg." />
+<p><strong>Du behöver:</strong> mappen <code>ovningar</code> öppen i VS Code, Live Server och Chrome. Mappen <code>r8-start</code>: startfilerna ligger i Learnpoint, i övningens kursdel. Klipp 12 (felsökning) sett.</p>
+<p><strong>Ett felmeddelande har tre delar:</strong> <em>typen</em> först (till exempel <code>SyntaxError</code>), sedan <em>texten</em> som säger vad som gick fel, och längst till höger <em>fil och rad</em> (till exempel <code>script.js:22</code>). Fil och rad är en länk. Rätta alltid i VS Code, inte i Chrome: det du ändrar i Chrome sparas inte i filen.</p>
+<hr />
+<h2>Etapp 1 · Fel 1: ingenting fungerar</h2>
+<p><em>Varför:</em> ett <code>SyntaxError</code> betyder att något saknas i hur koden är skriven, och då körs ingenting i filen.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>Hämta zip-filen med startfilerna från övningens kursdel i Learnpoint, packa upp den och dra mappen <code>r8-start</code> till <strong>OVNINGAR</strong> i VS Code.</li><li>Högerklicka på <code>recipe.html</code> under <code>r8-start</code> och välj <strong>Open with Live Server</strong>. Klicka på <strong>Räkna om</strong>. Ingenting händer.</li><li>Öppna Console: Cmd+Option+J (Mac) eller Ctrl+Shift+J (Windows och Chromebook). Står det <em>Live reload enabled.</em> kommer den raden från Live Server och är inget fel.</li><li>Läs den röda raden: typ, text och, till höger, fil och rad.</li><li>Klicka på länken <code>script.js:22</code>. Panelen <strong>Sources</strong> öppnas med <code>script.js</code>, och rad 22 är markerad.</li><li>Öppna <code>script.js</code> i VS Code och gå till rad 22. Räkna citattecknen på raden. Jämför med raderna 20 och 24, som gör samma sorts sak.</li><li>Rätta och spara. Live Server laddar om sidan, och ett nytt rött fel visas i Console. Det är nästa etapp.</li></ol>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Öppna <code>recipe.html</code> med Live Server och Console. Läs typ, text och rad, och klicka på länken med filnamnet. Ett <code>SyntaxError</code> betyder att en parentes, en klammer eller ett citattecken saknas. Jämför raden med raderna runt omkring. Rätta i VS Code och spara.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Hitta och rätta felet som Console visar när sidan laddas.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Console visar inte längre <code>SyntaxError</code>. Den visar ett annat rött fel, med en annan typ och en annan rad.</div>
+<h2>Etapp 2 · Fel 2: knappen hittas inte</h2>
+<p><em>Varför:</em> <code>Cannot read properties of null</code> är det vanligaste felet när du kopplar JavaScript till en sida, och orsaken står nästan aldrig på samma rad som felet.</p>
+<p><code>null</code> betyder "ingenting". Felet säger att du försökte göra något med en variabel som är <code>null</code>, och en variabel blir <code>null</code> när <code>querySelector</code> inte hittade något.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>Läs det nya felet: <code>Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')</code>, med <code>script.js:12</code> till höger.</li><li>Klicka på länken. Rad 12 börjar med <code>recalcButton.addEventListener</code>. Det är alltså <code>recalcButton</code> som är <code>null</code>.</li><li>Leta upp raden där <code>recalcButton</code> får sitt värde, några rader högre upp. Läs selektorn inom citattecknen.</li><li>Öppna <code>recipe.html</code> och leta upp knappen <em>Räkna om</em>. Jämför dess <code>class</code> med selektorn. Hur skriver man en klass i en selektor, i CSS och i <code>querySelector</code>?</li><li>Rätta i <code>script.js</code>, spara och titta i Console.</li></ol>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Felet står på raden där variabeln används, men orsaken står där den får sitt värde. Jämför selektorn i <code>querySelector</code> med knappens attribut i HTML, tecken för tecken.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Hitta varför variabeln är <code>null</code> och rätta det.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> När sidan laddas är Console tom, bortsett från Live Servers rad. Klickar du på <strong>Räkna om</strong> kommer ett nytt rött fel: det är nästa etapp.</div>
+<h2>Etapp 3 · Fel 3: ett namn som inte finns</h2>
+<p><em>Varför:</em> ett <code>ReferenceError</code> betyder att skriptet använder ett namn som aldrig har skapats, och oftast är det ett stavfel.</p>
+<p>Det här felet syns först när du klickar, eftersom raden ligger inuti funktionen som körs vid klick.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>Klicka på <strong>Räkna om</strong> och läs felet: <code>Uncaught ReferenceError: childInput is not defined</code>, med <code>script.js:14</code> till höger.</li><li>Klicka på länken och läs rad 14.</li><li>Titta högst upp i <code>script.js</code>, där variablerna skapas med <code>const</code>. Står det <code>childInput</code> någonstans där?</li><li>Rätta, spara och klicka på <strong>Räkna om</strong> igen.</li></ol>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Felet säger vilket namn som saknas. Jämför det med namnen som skapas med <code>const</code> överst i filen.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Rätta felet som visar sig när du klickar på knappen.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Du klickar på <strong>Räkna om</strong> och Console visar inget rött. Texten under knappen ändras.</div>
+<h2>Etapp 4 · Fel 4: fel svar, men inget rött</h2>
+<p><em>Varför:</em> det farligaste felet är det som inte syns i Console, och då behöver du se vad variablerna innehåller medan koden körs.</p>
+<p>Med 2 vuxna och 2 barn står det nu <em>Till 22 personer</em>. Skriptet kör utan fel, men svaret är fel. En <em>breakpoint</em> är en punkt där du ber Chrome att stanna koden, så att du kan titta på värdena i variablerna just då.</p>
+<details class="gron" data-niva="gron"><summary>🟢 Grön · Steg för steg</summary><div class="inner">
+<ol><li>Skriv <code>2</code> i båda fälten och klicka på <strong>Räkna om</strong>. Läs svaret.</li><li>Klicka på fliken <strong>Sources</strong> överst i DevTools. Visas inte <code>script.js</code> i mitten: tryck Cmd+P (Mac) eller Ctrl+P (Windows och Chromebook) medan DevTools är markerat, skriv <code>script.js</code> och tryck Enter.</li><li>Klicka på radnumret <strong>15</strong> till vänster om koden, raden <code>const people = adults + children;</code>. Radnumret får en blå markering: det är din breakpoint.</li><li>Klicka på <strong>Räkna om</strong> på sidan. Koden stannar på rad 15, som blir markerad, och sidan visar att skriptet är pausat.</li><li>Håll musen över <code>adults</code> på rad 13 och sedan över <code>children</code> på rad 14. En liten ruta visar värdet. Titta noga på tecknen runt siffran. Samma värden står också till höger, under <strong>Scope</strong>.</li><li>Fundera: vad gör <code>+</code> med två texter, och vad gör det med två tal? Vilken funktion från Övning R7 och klipp 11 gör text till tal?</li><li>Klicka på knappen <strong>Resume</strong> (en blå triangel, som en play-knapp) så att koden kör vidare. Klicka på den blå markeringen vid rad 15 för att ta bort breakpointen.</li><li>Rätta i VS Code, spara och prova med 2 och 2, och med 3 och 2.</li></ol>
+</div></details>
+<details class="bla" data-niva="bla"><summary>🔵 Blå · Med ledtrådar</summary><div class="inner">
+<p>Sätt en breakpoint i Sources genom att klicka på radnumret för raden där <code>people</code> räknas ut. Klicka på <strong>Räkna om</strong>, och när koden stannat: håll musen över variablerna på raderna ovanför. <code>.value</code> är alltid text. Fortsätt med <strong>Resume</strong>, ta bort breakpointen och rätta.</p>
+</div></details>
+<details class="rod" data-niva="rod"><summary>🔴 Röd · Bara kravet</summary><div class="inner">
+<p>Ta reda på med en breakpoint vad <code>adults</code> och <code>children</code> innehåller när <code>people</code> räknas ut. Rätta så att räknaren räknar rätt.</p>
+</div></details>
+<div class="klar"><strong>Så vet du att etappen är klar:</strong> Med 2 vuxna och 2 barn står det <em>Till 4 personer: 4 dl vetemjöl, 8 dl mjölk och 4 ägg.</em>, med 3 och 2 står det som i slutbilden. Console visar inget rött, och ingen breakpoint är kvar.</div>
+<hr />
+<h2>⚫ Svart · Utöka (frivilligt, utan facit)</h2>
+<p>Gör ett eget fel åt grannen. Ta en kopia av din rättade mapp och lägg in ett fel med flit, av någon av de tre sorterna eller ett tyst. Byt dator: grannen ska hitta felet med Console eller en breakpoint, och säga vilken sort det är innan hen rättar. Vill du ha mer: lägg till en kontroll med <code>if</code>/<code>else</code> som skriver <em>Skriv hur många ni är.</em> när summan är 0.</p>
+<h2>Vanliga fel</h2>
+<ul><li><strong>Du har rättat, men felet står kvar:</strong> du har ändrat i Sources i Chrome i stället för i VS Code, eller så har du inte sparat. Spara i VS Code och ladda om sidan.</li><li><strong>Console är tom fast knappen inte gör något:</strong> kontrollera att det är <code>recipe.html</code> under <code>r8-start</code> som är öppen, och att rutan <em>Filter</em> överst i Console är tom. Ladda om sidan med Console öppen och klicka igen.</li><li><strong>Sidan stannar och står och väntar varje gång du klickar:</strong> en breakpoint är kvar. Gå till Sources, klicka på den blå markeringen vid radnumret och klicka på <strong>Resume</strong>.</li></ul>
+</content>
+</invoke>
+<invoke name="Bash">
+<parameter name="command">cd /private/tmp/claude-501/-Users-jonatanhallenberg--claude-spares-spare-HbSgBC/7d4664b2-4de3-4b74-931f-6132bc1eaad8/scratchpad/paket-B && cat -n r8/s0/recipe.html | sed -n 17,32p
+      <footer>Frontend UX26 · STI · vecka 47–50</footer>
+    </main>
+    <script>
+const knappar=document.querySelectorAll('.valj button');
+function visa(niva){document.querySelectorAll('details[data-niva]').forEach(d=>{d.open = niva==='alla' ? true : (niva==='inga' ? false : d.dataset.niva===niva)});
+knappar.forEach(k=>k.classList.toggle('aktiv',k.dataset.niva===niva));try{localStorage.setItem('niva',niva)}catch(e){}}
+knappar.forEach(k=>k.addEventListener('click',()=>visa(k.dataset.niva)));
+let start='inga';try{start=localStorage.getItem('niva')||'inga'}catch(e){}if(knappar.length)visa(start);
+document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent='Kopiera';
+b.addEventListener('click',()=>{navigator.clipboard.writeText(p.querySelector('code').innerText).then(()=>{b.textContent='Kopierat';setTimeout(()=>b.textContent='Kopiera',1500)})});p.appendChild(b)});
+</script>
+  </body>
+</html>
