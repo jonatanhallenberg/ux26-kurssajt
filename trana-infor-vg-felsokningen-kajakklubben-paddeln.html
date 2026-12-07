@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Träna inför VG-felsökningen · Kajakklubben Paddeln – Frontend UX26</title>
+    <style>
+:root{--bg:#f6f4ef;--kort:#fff;--text:#1f2933;--dov:#5b6673;--linje:#d9d4c7;--ram:#2f5d8a;
+--gron:#1f7a4d;--gron-bg:#e3f4ea;--bla:#2f5d8a;--bla-bg:#e4eef8;--rod:#b23a3a;--rod-bg:#f9e5e5;--svart:#222;--svart-bg:#e8e8e8}
+*{box-sizing:border-box}body{margin:0;padding:24px 16px 64px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:var(--bg)}
+main{max-width:760px;margin:0 auto}h1{font-size:1.8rem;margin:0 0 4px}h2{font-size:1.35rem;margin:36px 0 8px;padding-top:12px;border-top:1px solid var(--linje)}h3{font-size:1.1rem;margin:20px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:26px}li{margin:4px 0}img{max-width:100%;height:auto;border:1px solid var(--linje);border-radius:8px;display:block;margin:8px 0 14px}
+img[src*="mobil"]{max-width:300px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;padding:1px 5px;border-radius:4px;background:#eeeae0}
+pre{position:relative;margin:8px 0 14px;padding:12px 14px;border-radius:8px;background:#1f2933;color:#f3f1ea;overflow:auto;font-size:.9rem;line-height:1.45}pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre button{position:absolute;top:6px;right:6px;font:inherit;font-size:.75rem;padding:3px 8px;border:1px solid #889;border-radius:6px;background:#2f3a46;color:#eee;cursor:pointer}pre button:hover{background:#3d4a58}
+blockquote{margin:0 0 12px;padding:8px 14px;border-left:4px solid var(--linje);background:var(--kort);border-radius:0 8px 8px 0;color:var(--dov)}
+table{border-collapse:collapse;margin:0 0 14px;width:100%}th,td{border:1px solid var(--linje);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--kort)}
+hr{border:0;border-top:1px solid var(--linje);margin:24px 0}
+details{margin:0 0 10px;border:1px solid var(--linje);border-radius:10px;background:var(--kort)}details>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;border-radius:10px}
+details>summary::-webkit-details-marker{display:none}details>summary::before{content:"▸";display:inline-block;width:1em;color:var(--dov)}details[open]>summary::before{content:"▾"}
+details>.inner{padding:4px 16px 8px;border-top:1px solid var(--linje)}
+details.gron>summary{background:var(--gron-bg);color:var(--gron)}details.bla>summary{background:var(--bla-bg);color:var(--bla)}details.rod>summary{background:var(--rod-bg);color:var(--rod)}details.svart>summary{background:var(--svart-bg);color:var(--svart)}
+.meta{color:var(--dov);margin:0 0 18px}.klar{padding:10px 14px;margin:14px 0 0;border-radius:8px;background:var(--kort);border:1px dashed var(--linje)}
+.valj{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;margin:0 0 18px;background:var(--kort);border:1px solid var(--linje);border-radius:10px}
+.valj span{color:var(--dov);margin-right:4px}.valj button{font:inherit;font-size:.9rem;padding:5px 12px;border:1px solid var(--linje);border-radius:999px;background:var(--bg);cursor:pointer}
+.valj button.aktiv{border-color:var(--ram);background:#eaf1f8;font-weight:600}
+nav.topp{font-size:.9rem;color:var(--dov);margin:0 0 14px}nav.topp a{color:var(--ram)}
+footer{margin-top:40px;color:var(--dov);font-size:.9rem;text-align:center}
+</style>
+  </head>
+  <body>
+    <main>
+      <nav class="topp"><a href="index.html">← Alla övningar</a></nav>
+<h1>Träna inför VG-felsökningen · Kajakklubben Paddeln</h1>
+<p class="meta">Frivillig övning · Vecka 50 · ca 25 minuter · gör den själv, före tisdag 8/12 kl 9.30</p>
+<p><strong>Det här är en övning inför VG-momentet <em>Felsökning på plats</em>.</strong> Den går till på samma sätt som tisdagens felsökning, men den är mindre: tre fel i stället för fem. Övningen är frivillig och ger inget betyg. Du lämnar inte in något. Facit står sist på sidan.</p>
+<p><strong>Så går det till:</strong> Kajakklubben Paddeln har en sida med en knapp som visar sommarens turer och ett formulär för att anmäla sig till prova på-turen. Ingenting fungerar som det ska. I <code>script.js</code> finns <strong>3 inplanterade fel</strong>. Du ska hitta och rätta alla tre, och förklara varje fel i filen <code>svar.txt</code>.</p>
+<p><strong>Gör den som om det vore på riktigt.</strong> Sätt en timer på 25 minuter, stäng AI-chatten och jobba själv. Då vet du hur det känns på tisdag.</p>
+<p><strong>Så här ska sidan se ut i mobilen när alla fel är rättade</strong>, efter ett klick på <em>Visa turerna</em> och en anmälan som är rätt ifylld:</p>
+<img src="bilder/vg-ovning-sa-ska-det-se-ut.png" alt="Kajakklubben Paddelns sida i mobilbredd som den ska se ut: mörkgrönt sidhuvud med namnet Paddeln, en bild på en orange kajak, knappen Visa turerna med en vit ruta med tre turer under, och formuläret ifyllt med Anna och 2 personer med en bekräftelse i en ruta under" />
+<p>När sidan just har laddats syns varken turerna, felmeddelandena eller bekräftelsen.</p>
+<h2>Så här ska sidan bete sig när allt är rättat</h2>
+<p>Prova varje rad. Alla fel syns inte i Console, och den här tabellen är ditt sätt att hitta dem som inte gör det.</p>
+<table><thead><tr><th>Du gör så här</th><th>Det här ska hända</th></tr></thead><tbody><tr><td>Klickar på <em>Visa turerna</em></td><td>Listan med de tre turerna visas.</td></tr><tr><td>Klickar på <em>Visa turerna</em> en gång till</td><td>Listan döljs igen.</td></tr><tr><td>Skickar formuläret tomt</td><td>Två felmeddelanden visas, ett under varje fält. Ingen bekräftelse. Sidan laddas inte om.</td></tr><tr><td>Fyller i <em>Anna</em> och <em>2</em></td><td>Inga felmeddelanden. Bekräftelsen visas: <em>Tack Anna! Ni är anmälda till prova på-turen. Antal personer: 2.</em></td></tr><tr><td>Fyller i <em>Anna</em> och <em>0</em> eller <em>5</em></td><td><em>Ni kan vara mellan en och fyra personer.</em> Inget felmeddelande under namnet. Ingen bekräftelse.</td></tr><tr><td>Lämnar namnet tomt och skriver <em>2</em></td><td><em>Skriv ditt namn.</em> Ingen bekräftelse.</td></tr></tbody></table>
+<p><strong>Du behöver:</strong> din dator med VS Code, Live Server och Chrome, och mappen <code>vg-ovning</code>. Startfilerna ligger i Learnpoint, i övningens kursdel. Packa upp dem och öppna mappen i VS Code (<strong>File → Open Folder…</strong>, välj <code>vg-ovning</code>).</p>
+<h2>Vad som räknas som ett fel</h2>
+<ul><li><strong>Ett fel är något som gör att sidan inte beter sig som tabellen säger.</strong> Kod som ser ovanlig ut men fungerar är inte ett fel.</li><li>Alla tre felen finns i <code>script.js</code>. <code>index.html</code>, <code>style.css</code> och bilden är felfria, och att läsa i dem kan hjälpa dig.</li><li><strong>Ett av felen ger rött i Console. Två syns bara på hur sidan beter sig.</strong></li><li>Ändra bara det som behövs för att rätta felen. Skriv inte om koden på ett annat sätt.</li></ul>
+<h2>Regler, samma som på tisdag</h2>
+<ul><li>Du arbetar själv.</li><li>Ingen AI-chatt, och ingen autocomplete som skriver kod åt dig (till exempel GitHub Copilot).</li><li>Du får använda Chrome med DevTools (Console, Elements, Sources och enhetsläget), HTML-validatorn och CSS-validatorn, kurssajten, och dina egna övningar och anteckningar.</li></ul>
+<p><strong>Tips för att komma igång:</strong> Öppna sidan med Live Server och öppna Console. Läs det röda: vad står det, i vilken fil, på vilken rad? Rätta, spara, och läs igen. När det inte är rött längre: gå igenom tabellen ovan rad för rad, och titta i Elements på vad som händer och vad som inte händer.</p>
+<h2>Skriv ner svaren</h2>
+<p>I mappen <code>vg-ovning</code> finns filen <code>svar.txt</code>. Öppna den i VS Code, bredvid <code>script.js</code>. Den har tre block, ett per fel, och ser likadan ut som den du får på tisdag:</p>
+<pre><code class="lang-">Fel 1
+Var:
+Vad:
+Varför:</code></pre>
+<p>Fyll i ett block för varje fel du rättar:</p>
+<ul><li><strong>Var:</strong> fil och rad.</li><li><strong>Vad:</strong> vad som var fel, och hur du rättade det.</li><li><strong>Varför:</strong> varför det är fel. Vad gör webbläsaren med den felaktiga koden, och varför löser din ändring det?</li></ul>
+<p>Exempel på ett ifyllt block (ett fel som <em>inte</em> finns i filerna):</p>
+<pre><code class="lang-">Fel 1
+Var: script.js rad 4
+Vad: Det stod document.querySelectorr. Jag rättade stavningen till querySelector.
+Varför: Ett namn som inte finns ger fel i Console. Då stannar skriptet på den raden och resten körs inte.</code></pre>
+<p>Skriv med egna ord, och fyll i blocket direkt när du har rättat ett fel. Det är förklaringen som visar att du har förstått felet, inte bara hittat det.</p>
+<h2>Facit</h2>
+<p>Öppna facit först när du har fyllt i dina tre block, eller när timern har ringt.</p>
+<p>&lt;details&gt; &lt;summary&gt;De tre felen&lt;/summary&gt;</p>
+<table><thead><tr><th>Fel</th><th>Var</th><th>Vad</th><th>Varför</th></tr></thead><tbody><tr><td>1</td><td><code>script.js</code> rad 7</td><td>Det stod <code>toursButon.addEventListener</code>, med ett t för lite. Rätt namn är <code>toursButton</code>, som variabeln heter på rad 4.</td><td>Det finns ingen variabel som heter <code>toursButon</code>. Console säger <code>Uncaught ReferenceError: toursButon is not defined</code>. Skriptet stannar på rad 7, så resten av filen körs aldrig. Därför fungerar inte formuläret heller, och sidan laddas om när man skickar det.</td></tr><tr><td>2</td><td><code>script.js</code> rad 8</td><td>Det stod <code>toggle("hiden")</code>. Klassen heter <code>hidden</code>, med två d.</td><td><code>toggle</code> sätter på och tar bort en klass som heter <code>hiden</code>. Den klassen finns inte i <code>style.css</code>, så ingenting ändras på sidan. Listan har kvar klassen <code>hidden</code> och fortsätter vara gömd. Webbläsaren klagar inte, för det är tillåtet att sätta vilken klass som helst.</td></tr><tr><td>3</td><td><code>script.js</code> rad 28 och 31</td><td><code>add</code> och <code>remove</code> hade bytt plats i kontrollen av namnet. När namnet är tomt ska det stå <code>nameError.classList.remove("hidden")</code>, och i <code>else</code> ska det stå <code>add("hidden")</code>.</td><td><code>remove("hidden")</code> visar felmeddelandet och <code>add("hidden")</code> gömmer det. Med raderna omkastade göms meddelandet när namnet saknas och visas när namnet är ifyllt. Jämför med kontrollen av antalet längre ner, där raderna står rätt.</td></tr></tbody></table>
+<p><strong>Ordningen felen kommer fram i:</strong> fel 1 måste rättas först, eftersom inget annat körs innan dess. Sedan är Console tom, och fel 2 och 3 hittar du med tabellen: första raden (turerna visas inte) och raderna om formuläret (felmeddelandet under namnet kommer vid fel tillfälle).</p>
+</div></details>
+<p>&lt;details&gt; &lt;summary&gt;Vad som är en bra förklaring&lt;/summary&gt;</p>
+<p>Så här kan tre olika svar om fel 2 se ut.</p>
+<p><strong>Räcker:</strong> *<code>script.js</code> rad 8 · klassen var felstavad, <code>hiden</code> i stället för <code>hidden</code>, jag la till ett d · <code>toggle</code> slog av och på en klass som inte finns i CSS:en, så listan hade kvar <code>hidden</code> hela tiden och syntes aldrig.*</p>
+<p>Raden säger var, vad och varför. Den som läser förstår varför listan inte syntes.</p>
+<p><strong>För tunn:</strong> *Rad 8, bytte <code>hiden</code> till <code>hidden</code>. Nu fungerar det.*</p>
+<p>Raden säger var och vad, men inte varför. "Nu fungerar det" är inte en förklaring. Fråga dig själv vad webbläsaren gjorde med den felaktiga raden.</p>
+<p><strong>Fel fel:</strong> *Rad 35 · <code>Number(countInput.value)</code> är onödigt, jag tog bort <code>Number</code> · värdet är redan ett tal.*</p>
+<p>Det här är inte ett av de tre felen. Sidan beter sig som tabellen säger både med och utan <code>Number</code>, så raden räknas inte. Förklaringen stämmer inte heller: <code>.value</code> är alltid text, och <code>Number</code> gör om texten till ett tal. Ser något konstigt ut, prova först mot tabellen. Fungerar det som tabellen säger är det inte ett fel.</p>
+</div></details>
+<p>&lt;details&gt; &lt;summary&gt;Hur gick det?&lt;/summary&gt;</p>
+<ul><li><strong>Hittade du alla tre på 25 minuter</strong>, och har du ett <em>varför</em> i varje block? Då är du väl förberedd. På tisdag är det fem fel på 60 minuter, och det räcker med fyra.</li><li><strong>Fastnade du på felen som inte syns i Console?</strong> Öva på att gå igenom tabellen rad för rad, och ha Elements öppet medan du klickar. Där ser du vilken klass som sätts på och tas bort.</li><li><strong>Tog förklaringarna längst tid?</strong> Fyll i blocket direkt när du har rättat ett fel, medan du minns vad som hände. Spara inte alla till slutet.</li></ul>
+</div></details>
+      <footer>Frontend UX26 · STI · vecka 47–50</footer>
+    </main>
+    <script>
+const knappar=document.querySelectorAll('.valj button');
+function visa(niva){document.querySelectorAll('details[data-niva]').forEach(d=>{d.open = niva==='alla' ? true : (niva==='inga' ? false : d.dataset.niva===niva)});
+knappar.forEach(k=>k.classList.toggle('aktiv',k.dataset.niva===niva));try{localStorage.setItem('niva',niva)}catch(e){}}
+knappar.forEach(k=>k.addEventListener('click',()=>visa(k.dataset.niva)));
+let start='inga';try{start=localStorage.getItem('niva')||'inga'}catch(e){}if(knappar.length)visa(start);
+document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent='Kopiera';
+b.addEventListener('click',()=>{navigator.clipboard.writeText(p.querySelector('code').innerText).then(()=>{b.textContent='Kopierat';setTimeout(()=>b.textContent='Kopiera',1500)})});p.appendChild(b)});
+</script>
+  </body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Checklista · Kvar till G – Frontend UX26</title>
+    <style>
+:root{--bg:#f6f4ef;--kort:#fff;--text:#1f2933;--dov:#5b6673;--linje:#d9d4c7;--ram:#2f5d8a;
+--gron:#1f7a4d;--gron-bg:#e3f4ea;--bla:#2f5d8a;--bla-bg:#e4eef8;--rod:#b23a3a;--rod-bg:#f9e5e5;--svart:#222;--svart-bg:#e8e8e8}
+*{box-sizing:border-box}body{margin:0;padding:24px 16px 64px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:var(--bg)}
+main{max-width:760px;margin:0 auto}h1{font-size:1.8rem;margin:0 0 4px}h2{font-size:1.35rem;margin:36px 0 8px;padding-top:12px;border-top:1px solid var(--linje)}h3{font-size:1.1rem;margin:20px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:26px}li{margin:4px 0}img{max-width:100%;height:auto;border:1px solid var(--linje);border-radius:8px;display:block;margin:8px 0 14px}
+img[src*="mobil"]{max-width:300px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;padding:1px 5px;border-radius:4px;background:#eeeae0}
+pre{position:relative;margin:8px 0 14px;padding:12px 14px;border-radius:8px;background:#1f2933;color:#f3f1ea;overflow:auto;font-size:.9rem;line-height:1.45}pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre button{position:absolute;top:6px;right:6px;font:inherit;font-size:.75rem;padding:3px 8px;border:1px solid #889;border-radius:6px;background:#2f3a46;color:#eee;cursor:pointer}pre button:hover{background:#3d4a58}
+blockquote{margin:0 0 12px;padding:8px 14px;border-left:4px solid var(--linje);background:var(--kort);border-radius:0 8px 8px 0;color:var(--dov)}
+table{border-collapse:collapse;margin:0 0 14px;width:100%}th,td{border:1px solid var(--linje);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--kort)}
+hr{border:0;border-top:1px solid var(--linje);margin:24px 0}
+details{margin:0 0 10px;border:1px solid var(--linje);border-radius:10px;background:var(--kort)}details>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;border-radius:10px}
+details>summary::-webkit-details-marker{display:none}details>summary::before{content:"▸";display:inline-block;width:1em;color:var(--dov)}details[open]>summary::before{content:"▾"}
+details>.inner{padding:4px 16px 8px;border-top:1px solid var(--linje)}
+details.gron>summary{background:var(--gron-bg);color:var(--gron)}details.bla>summary{background:var(--bla-bg);color:var(--bla)}details.rod>summary{background:var(--rod-bg);color:var(--rod)}details.svart>summary{background:var(--svart-bg);color:var(--svart)}
+.meta{color:var(--dov);margin:0 0 18px}.klar{padding:10px 14px;margin:14px 0 0;border-radius:8px;background:var(--kort);border:1px dashed var(--linje)}
+.valj{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;margin:0 0 18px;background:var(--kort);border:1px solid var(--linje);border-radius:10px}
+.valj span{color:var(--dov);margin-right:4px}.valj button{font:inherit;font-size:.9rem;padding:5px 12px;border:1px solid var(--linje);border-radius:999px;background:var(--bg);cursor:pointer}
+.valj button.aktiv{border-color:var(--ram);background:#eaf1f8;font-weight:600}
+nav.topp{font-size:.9rem;color:var(--dov);margin:0 0 14px}nav.topp a{color:var(--ram)}
+footer{margin-top:40px;color:var(--dov);font-size:.9rem;text-align:center}
+</style>
+  </head>
+  <body>
+    <main>
+      <nav class="topp"><a href="index.html">← Alla övningar</a></nav>
+<h1>Checklista · Kvar till G</h1>
+<p class="meta">Måndag 7/12 förmiddag · Vecka 50 · projektarbetet Från prototyp till webbsida · krav 1–5 för G</p>
+<p><strong>Det här är kraven för G</strong> i projektbeskrivningen, uppdelade i punkter som du kan kontrollera själv. Under varje punkt står hur du kontrollerar den: vilken sida du öppnar, vad du klickar på och vad du ska se. Gå igenom punkterna i ordning och bocka av dem en i taget.</p>
+<p><strong>Kontrollera den publicerade sidan</strong>, adressen som slutar på <code>github.io</code>, inte sidan som Live Server visar på din dator. Det är adressen till den publicerade sidan som du lämnar in, och allt som fungerar hos dig fungerar inte alltid där.</p>
+<p><strong>Skriv ner det som inte är klart.</strong> Det är din lista till din grupps samtal i Teams på måndag och till handledningen på tisdag. Tanken är att du vet vad som är kvar till G när måndagen är slut, så att torsdagen bara handlar om att lämna in.</p>
+<p><strong>Öppna det här innan du börjar:</strong></p>
+<ul><li>Din publicerade sida i Chrome: <code>https://&lt;användarnamn&gt;.github.io/&lt;repo&gt;/</code></li><li>Ditt repo på GitHub: <code>https://github.com/&lt;användarnamn&gt;/&lt;repo&gt;</code></li><li>Din projektmapp i VS Code (<strong>File → Open Folder…</strong>)</li></ul>
+<hr />
+<h2>Först · Är det du ser det senaste?</h2>
+<p>Ändringar som du inte har skickat till GitHub syns inte på den publicerade sidan. Gör den här punkten först, och igen varje gång du har rättat något.</p>
+<ul><li>☐ <strong>Allt är skickat till GitHub.</strong> Klicka på ikonen <strong>Source Control</strong> i VS Code. Står det en siffra på ikonen finns det ändringar som inte är skickade: skriv ett kort meddelande, klicka <strong>Commit</strong> och sedan <strong>Sync Changes</strong>. Klart är det när siffran är borta och knappen <strong>Sync Changes</strong> inte syns längre.</li><li>☐ <strong>Den publicerade sidan visar ändringen.</strong> Vänta en minut efter Sync Changes. Ladda sedan om den publicerade sidan med Cmd+Shift+R (Mac) eller Ctrl+Shift+R (Windows och Chromebook). Det laddar om sidan utan att Chrome använder en gammal sparad kopia. Syns inte ändringen: vänta en minut till och ladda om igen.</li></ul>
+<hr />
+<h2>Krav 1 · HTML</h2>
+<ul><li>☐ <strong>Två eller tre sidor.</strong> Titta i filpanelen i VS Code. Du ska ha två eller tre filer som slutar på <code>.html</code>, och startsidan heter <code>index.html</code>, med små bokstäver.</li><li>☐ <strong>Sidorna länkar till varandra.</strong> Öppna den publicerade sidan och klicka på varje länk i menyn, på varje sida. Varje länk ska öppna rätt sida, och ingen ska visa 404 (sidan finns inte).</li><li>☐ <strong>Varje sida validerar.</strong> Gå till <code>validator.w3.org</code> och klicka på fliken <strong>Validate by URI</strong>. Klistra in adressen till en av dina publicerade sidor och klicka <strong>Check</strong>. Gör samma sak för varje sida: startsidan och de andra, till exempel <code>https://&lt;användarnamn&gt;.github.io/&lt;repo&gt;/menu.html</code>. Kravet är att det inte står någon rad märkt <strong>Error</strong>. När sidan är helt ren står det <em>Document checking completed. No errors or warnings to show.</em> Står det <strong>Warning</strong>: läs varningen och rätta den om du kan.</li><li>☐ <strong>Semantiska element.</strong> Öppna varje sida i VS Code. Sidan ska ha <code>header</code> (sidhuvudet), <code>nav</code> (menyn), <code>main</code> (huvudinnehållet) och <code>footer</code> (sidfoten). Sök med Cmd+F (Mac) eller Ctrl+F (Windows och Chromebook), till exempel på <code>&lt;main</code>.</li><li>☐ <strong>Alt-texter på bilderna.</strong> Validatorn säger till om ett <code>img</code> saknar <code>alt</code>, men den kan inte avgöra om texten är bra. Läs varje alt-text och fråga dig: säger den vad bilden visar för den som inte kan se bilden? Ett filnamn eller bara ordet <em>bild</em> räcker inte.</li><li>☐ <strong>Rubrikerna i rätt ordning.</strong> Gå igenom varje sida i VS Code uppifrån och ner och lägg märke till varje <code>h1</code>, <code>h2</code> och <code>h3</code>. Sidan ska börja med en <code>h1</code>, och du ska aldrig hoppa över en nivå: efter en <code>h2</code> kommer en <code>h2</code> eller en <code>h3</code>, inte en <code>h4</code>. Välj nivå efter hur delarna hänger ihop, inte efter hur stor texten ska vara. Storleken bestämmer du med CSS.</li><li>☐ <strong>Varje fält i formuläret har en etikett.</strong> Öppna sidan med formuläret och klicka på texten bredvid varje fält. Markören ska hamna i fältet. Gör den inte det är texten inte kopplad till fältet: den ska vara ett <code>label</code> vars <code>for</code> är samma som fältets <code>id</code>.</li></ul>
+<hr />
+<h2>Krav 2 · CSS</h2>
+<ul><li>☐ <strong>CSS:en validerar.</strong> Gå till <code>jigsaw.w3.org/css-validator</code> och klicka på fliken <strong>By URI</strong>. Klistra in adressen till din publicerade startsida och klicka <strong>Check</strong>. Validatorn läser då CSS-filen som sidan länkar till. Överst ska det stå <em>Congratulations! No Error Found.</em> Har du flera CSS-filer, eller en sida som länkar till en annan CSS-fil: kontrollera den sidan också.</li><li>☐ <strong>Sidan fungerar på mobilbredd.</strong> Öppna den publicerade sidan och DevTools med Cmd+Option+I (Mac) eller Ctrl+Shift+I (Windows och Chromebook). Slå på enhetsläget med knappen <strong>Toggle device toolbar</strong> (ikonen med en mobil framför en surfplatta, längst upp till vänster i DevTools), eller Cmd+Shift+M / Ctrl+Shift+M. Välj en mobil under <em>Dimensions</em>, till exempel iPhone 12 Pro. Gå igenom varje sida och kontrollera att:<ul><li>texten går att läsa utan att du zoomar,</li><li>ingenting sticker ut till höger, och sidan inte går att skrolla åt sidan,</li><li>bilderna får plats i bredden,</li><li>menyn och länkarna går att använda,</li><li>formuläret går att fylla i.</li></ul></li><li>☐ <strong>Sidan fungerar fortfarande på dator.</strong> Slå av enhetsläget med samma knapp och titta på varje sida igen.</li></ul>
+<p>Ser sidan ut som en krympt datorsida med pytteliten text i enhetsläget? Då saknas oftast den här raden i <code>head</code>, direkt efter <code>meta charset</code>. Den ska finnas på varje sida:</p>
+<pre><code class="lang-html">&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</code></pre>
+<hr />
+<h2>Krav 3 · JavaScript</h2>
+<ul><li>☐ <strong>Interaktionen fungerar på den publicerade sidan.</strong> Öppna den publicerade sidan och gör det som ska få något att hända: klicka på menyknappen, skicka formuläret tomt och sedan rätt ifyllt, eller vad din interaktion nu är. Är det en mobilmeny syns knappen bara i enhetsläget, så prova den där.</li><li>☐ <strong>Console visar inget i rött.</strong> Öppna Console med Cmd+Option+J (Mac) eller Ctrl+Shift+J (Windows och Chromebook) på varje sida, ladda om och prova interaktionen. Rött i Console betyder oftast att något inte fungerar: läs felet, fil och rad, som i Övning R8. Står det <code>404</code> och <code>script.js</code> är filnamnet i script-raden fel stavat, eller så ligger filen i en annan mapp.</li><li>☐ <strong>Script-raden har en sluttagg.</strong> Sök i alla filer i VS Code med Cmd+Shift+F (Mac) eller Ctrl+Shift+F (Windows och Chromebook) efter <code>script src</code>. Varje träff ska se ut som den rätta raden nedan.</li><li>☐ <strong>Du kan förklara din kod.</strong> Läs <code>script.js</code> rad för rad och säg för dig själv vad varje rad gör. Kan du inte förklara en rad: fråga mig, eller skriv om den så att du förstår den. Det gäller allt du lämnar in, och särskilt koden som AI har skrivit.</li></ul>
+<p>Den här fällan har funnits i kursen. Raden ser rätt ut, och den fungerar med Live Server:</p>
+<pre><code class="lang-html">&lt;script src="script.js" /&gt;</code></pre>
+<p>Men på GitHub Pages körs skriptet inte, och Console visar inget fel. Så ska raden se ut:</p>
+<pre><code class="lang-html">&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
+<p><code>script</code> måste alltid ha en sluttagg. Med Live Server fungerar den felaktiga raden ändå, eftersom Live Server lägger in ett eget skript sist på sidan, och dess sluttagg råkar stänga din rad. På GitHub Pages finns ingen Live Server. Fungerar din interaktion hos dig men inte på den publicerade sidan: titta på den här raden först.</p>
+<hr />
+<h2>Krav 4 · Publicering</h2>
+<ul><li>☐ <strong>Sidan är publicerad på GitHub Pages.</strong> Adressen <code>https://&lt;användarnamn&gt;.github.io/&lt;repo&gt;/</code> öppnar din startsida. Visar den 404: vänta en minut och ladda om, och kontrollera att startsidan heter <code>index.html</code> och ligger direkt i projektmappen, inte i en undermapp.</li><li>☐ <strong>Bilderna syns på den publicerade sidan.</strong> Syns en bild hos dig men inte på den publicerade sidan stämmer inte stora och små bokstäver i filnamnet. GitHub Pages skiljer på <code>Logo.png</code> och <code>logo.png</code>, men din dator gör det oftast inte. Jämför <code>src</code> i koden med filnamnet i filpanelen, tecken för tecken.</li><li>☐ <strong>Repot är publikt.</strong> Öppna ditt repo på GitHub. Bredvid repots namn ska det stå <em>Public</em>. Vill du vara helt säker: öppna adressen till repot i ett inkognitofönster i Chrome, ett fönster där du inte är inloggad (Cmd+Shift+N eller Ctrl+Shift+N). Ser du dina filer är repot publikt. Ser du 404 är det privat. Så gör du det publikt: <strong>Settings</strong> i repot, längst ner under <em>Danger Zone</em> klickar du <strong>Change visibility</strong>, väljer <strong>Change to public</strong> och följer stegen.</li><li>☐ <strong>Du har båda länkarna.</strong> Länken till repot och länken till den publicerade sidan lämnar du in på torsdag. Öppna båda i inkognitofönstret nu, så vet du att de fungerar för den som inte är du.</li></ul>
+<p>Guiden <em>Publicera din sida med GitHub Pages</em> från vecka 47 har alla steg, och fler vanliga fel längst ner. Den finns i Learnpoint under <em>Torsdag 19/11</em>.</p>
+<hr />
+<h2>Krav 5 · Skriftlig del</h2>
+<p>Den skriftliga delen är ca en sida. Mallen med rubrikerna och hjälpfrågorna heter <em>Mall · Den skriftliga delen</em> och finns på kurssajten och i Learnpoint under <em>Måndag 7/12</em>.</p>
+<ul><li>☐ <strong>Så är min sida uppbyggd.</strong> Du har beskrivit vilka sidor och filer som finns, vilka delar varje sida består av, och var JavaScript-koden sitter och vad den gör.</li><li>☐ <strong>AI-logg.</strong> Loggen har en rad för varje gång du använde AI i projektet, med datum, vad du frågade eller lät AI göra, vad som blev fel eller var konstigt, och vad du ändrade eller lärde dig. Har du inte använt AI står det i loggen, och vad du gjorde i stället när du fastnade.</li><li>☐ <strong>Sparad som PDF.</strong> Öppna PDF:en och kontrollera att tabellen och texten kom med.</li></ul>
+<hr />
+<h2>Inlämning</h2>
+<p><strong>Torsdag 10/12 kl 16:00</strong>, i inlämningen <em>Projektarbete</em> i Learnpoint. Du lämnar in tre saker:</p>
+<ol><li>Länken till ditt publika repo på GitHub.</li><li>Länken till den publicerade sidan.</li><li>Den skriftliga delen som PDF.</li></ol>
+<p>Har du fått besked om förlängd tid gäller det beskedet.</p>
+<hr />
+<h2>För dig som siktar på VG</h2>
+<p>För VG ska alla krav för G vara uppfyllda, och dessutom två saker:</p>
+<ul><li><strong>Krav 6 · Felsökning på plats, tisdag 8/12 kl 9.30–10.30</strong> i salen. Tiden är ny: förut stod det 13.30. Du får en färdig sida med fem fel i JavaScript-koden, rättar dem och förklarar varje rättning skriftligt i filen <code>svar.txt</code>, ett block per fel: var felet satt, vad som var fel och varför. Du lämnar in <code>script.js</code> och <code>svar.txt</code>. Fyra av fem räcker, om förklaringarna är utförliga. Träna med den frivilliga övningen <em>Träna inför VG-felsökningen · Kajakklubben Paddeln</em> (ca 25 minuter).</li><li><strong>Krav 7 · Reflektion</strong> i den skriftliga delen: vilka tekniska begränsningar påverkade designen, och vad ändrades från prototypen (eller från Kafé Hörnets bilder i <code>design/</code>) och varför. Mallen har en del för det.</li></ul>
+<p>Gör G-kraven klara först. VG-momenten ger inget om något G-krav saknas.</p>
+<hr />
+<h2>Gruppsamtalet i Teams på måndag</h2>
+<p>På måndag har alla ett gruppsamtal med mig. Ni är elva grupper med tre till fem i varje, och i schemat i Teams hittar du din grupp och din grupps tid. Ni som är i samma grupp har ungefär samma sak kvar, så att ni har nytta av varandras frågor. Varje grupp har 20 minuter. Ni kommer själva in i dagens Teams-möte på er grupps tid. Det är samma möte och samma länk som samlingen kl 9.00. Första gruppen börjar 9.30.</p>
+<p>Gruppsamtalet är handledning och frågestund i grupp. Du behöver inte visa din skärm eller ditt projekt. Behöver du hjälp med något på din sida delar du skärmen med knappen <strong>Dela</strong> överst i mötet, så tittar vi på det tillsammans. Det är inget förhör och det ger inget betyg.</p>
+<p>Ta med din lista över det som inte är klart, och dina frågor. De andra i gruppen lyssnar och får gärna hjälpa till.</p>
+      <footer>Frontend UX26 · STI · vecka 47–50</footer>
+    </main>
+    <script>
+const knappar=document.querySelectorAll('.valj button');
+function visa(niva){document.querySelectorAll('details[data-niva]').forEach(d=>{d.open = niva==='alla' ? true : (niva==='inga' ? false : d.dataset.niva===niva)});
+knappar.forEach(k=>k.classList.toggle('aktiv',k.dataset.niva===niva));try{localStorage.setItem('niva',niva)}catch(e){}}
+knappar.forEach(k=>k.addEventListener('click',()=>visa(k.dataset.niva)));
+let start='inga';try{start=localStorage.getItem('niva')||'inga'}catch(e){}if(knappar.length)visa(start);
+document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent='Kopiera';
+b.addEventListener('click',()=>{navigator.clipboard.writeText(p.querySelector('code').innerText).then(()=>{b.textContent='Kopierat';setTimeout(()=>b.textContent='Kopiera',1500)})});p.appendChild(b)});
+</script>
+  </body>
+</html>

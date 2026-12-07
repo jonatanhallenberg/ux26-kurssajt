@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Mall · Den skriftliga delen – Frontend UX26</title>
+    <style>
+:root{--bg:#f6f4ef;--kort:#fff;--text:#1f2933;--dov:#5b6673;--linje:#d9d4c7;--ram:#2f5d8a;
+--gron:#1f7a4d;--gron-bg:#e3f4ea;--bla:#2f5d8a;--bla-bg:#e4eef8;--rod:#b23a3a;--rod-bg:#f9e5e5;--svart:#222;--svart-bg:#e8e8e8}
+*{box-sizing:border-box}body{margin:0;padding:24px 16px 64px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:var(--bg)}
+main{max-width:760px;margin:0 auto}h1{font-size:1.8rem;margin:0 0 4px}h2{font-size:1.35rem;margin:36px 0 8px;padding-top:12px;border-top:1px solid var(--linje)}h3{font-size:1.1rem;margin:20px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:26px}li{margin:4px 0}img{max-width:100%;height:auto;border:1px solid var(--linje);border-radius:8px;display:block;margin:8px 0 14px}
+img[src*="mobil"]{max-width:300px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;padding:1px 5px;border-radius:4px;background:#eeeae0}
+pre{position:relative;margin:8px 0 14px;padding:12px 14px;border-radius:8px;background:#1f2933;color:#f3f1ea;overflow:auto;font-size:.9rem;line-height:1.45}pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre button{position:absolute;top:6px;right:6px;font:inherit;font-size:.75rem;padding:3px 8px;border:1px solid #889;border-radius:6px;background:#2f3a46;color:#eee;cursor:pointer}pre button:hover{background:#3d4a58}
+blockquote{margin:0 0 12px;padding:8px 14px;border-left:4px solid var(--linje);background:var(--kort);border-radius:0 8px 8px 0;color:var(--dov)}
+table{border-collapse:collapse;margin:0 0 14px;width:100%}th,td{border:1px solid var(--linje);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--kort)}
+hr{border:0;border-top:1px solid var(--linje);margin:24px 0}
+details{margin:0 0 10px;border:1px solid var(--linje);border-radius:10px;background:var(--kort)}details>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;border-radius:10px}
+details>summary::-webkit-details-marker{display:none}details>summary::before{content:"▸";display:inline-block;width:1em;color:var(--dov)}details[open]>summary::before{content:"▾"}
+details>.inner{padding:4px 16px 8px;border-top:1px solid var(--linje)}
+details.gron>summary{background:var(--gron-bg);color:var(--gron)}details.bla>summary{background:var(--bla-bg);color:var(--bla)}details.rod>summary{background:var(--rod-bg);color:var(--rod)}details.svart>summary{background:var(--svart-bg);color:var(--svart)}
+.meta{color:var(--dov);margin:0 0 18px}.klar{padding:10px 14px;margin:14px 0 0;border-radius:8px;background:var(--kort);border:1px dashed var(--linje)}
+.valj{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;margin:0 0 18px;background:var(--kort);border:1px solid var(--linje);border-radius:10px}
+.valj span{color:var(--dov);margin-right:4px}.valj button{font:inherit;font-size:.9rem;padding:5px 12px;border:1px solid var(--linje);border-radius:999px;background:var(--bg);cursor:pointer}
+.valj button.aktiv{border-color:var(--ram);background:#eaf1f8;font-weight:600}
+nav.topp{font-size:.9rem;color:var(--dov);margin:0 0 14px}nav.topp a{color:var(--ram)}
+footer{margin-top:40px;color:var(--dov);font-size:.9rem;text-align:center}
+</style>
+  </head>
+  <body>
+    <main>
+      <nav class="topp"><a href="index.html">← Alla övningar</a></nav>
+<h1>Mall · Den skriftliga delen</h1>
+<p class="meta">Måndag 7/12 eftermiddag · Vecka 50 · projektarbetet Från prototyp till webbsida · krav 5 för G, krav 7 för VG</p>
+<p><strong>Den skriftliga delen är ca en sida</strong> och har två delar för G: <em>Så är min sida uppbyggd</em> och <em>AI-logg</em>. Siktar du på VG lägger du till en tredje del, <em>Reflektion</em>. Du lämnar in den som PDF tillsammans med de två länkarna, senast torsdag 10/12 kl 16:00.</p>
+<p><strong>Så använder du mallen:</strong> öppna ett nytt dokument i det skrivprogram du brukar använda, till exempel Word, Google Dokument eller Pages. Kopiera rubrikerna nedan till dokumentet. Under varje rubrik på den här sidan står två eller tre hjälpfrågor. Svara på dem med egna ord och i hela meningar, och ta sedan bort frågorna. Du skriver om din egen sida, så det finns inga färdiga formuleringar att låna.</p>
+<p><strong>Skriv det enkelt.</strong> Den som läser ska förstå hur din sida är byggd utan att öppna koden. Använd namnen på dina filer och element, till exempel <code>index.html</code> och <code>nav</code>, så som de står i koden.</p>
+<p>Rubrikerna att kopiera:</p>
+<pre><code class="lang-text">Projektarbete: Från prototyp till webbsida
+Namn:
+Länk till repot:
+Länk till den publicerade sidan:
+
+1. Så är min sida uppbyggd
+2. AI-logg
+3. Reflektion (för VG)</code></pre>
+<p>Namn och länkar överst är inget krav, men då har den som läser allt på samma ställe. Siktar du inte på VG tar du bort rubrik 3.</p>
+<hr />
+<h2>1 · Så är min sida uppbyggd</h2>
+<p><em>För G · ungefär en halv sida</em></p>
+<ul><li>Vilka sidor finns, vad heter filerna, och vad är varje sida till för? Vilka andra filer och mappar finns i projektet, till exempel för CSS, JavaScript och bilder?</li><li>Vilka delar består varje sida av? Gå uppifrån och ner och använd namnen på elementen (<code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>, <code>form</code>), och skriv vad som finns i varje del.</li><li>Var sitter JavaScript-koden: i vilken fil, och på vilka sidor är den länkad? Vad gör den? Beskriv vad som händer från det att någon klickar eller skriver, till det som syns på sidan.</li></ul>
+<p>Du kan skriva filerna som en lista, en fil per rad, och sidornas delar som korta stycken. Är något på flera sidor, som sidhuvudet och menyn, räcker det att du skriver det en gång.</p>
+<hr />
+<h2>2 · AI-logg</h2>
+<p><em>För G</em></p>
+<p>AI-loggen är en tabell med fyra kolumner, samma som i projektbeskrivningen. Har du skrivit loggen under kursens gång flyttar du in raderna här. I Word och Pages lägger du in en tabell under <strong>Infoga → Tabell</strong>, i Google Dokument under <strong>Infoga → Tabell</strong>. Välj fyra kolumner.</p>
+<table><thead><tr><th>Datum</th><th>Vad jag frågade eller lät AI göra</th><th>Vad som blev fel eller var konstigt</th><th>Vad jag ändrade eller lärde mig</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr></tbody></table>
+<ul><li>Vad bad du AI om, och vilket verktyg använde du? Skriv det så konkret att den som läser förstår vad du ville ha hjälp med.</li><li>Vad i svaret fungerade inte, eller förstod du inte först? Hur märkte du det: i Chrome, i Console, i validatorn eller när du läste koden?</li><li>Vad gjorde du sedan? Vad ändrade du, och vad vet du nu som du inte visste innan?</li></ul>
+<p><strong>Har du inte använt AI</strong> skriver du det i loggen, och vad du gjorde i stället när du fastnade.</p>
+<p>En rad per tillfälle räcker. Det viktiga är kolumn tre och fyra: de visar att du har läst och kontrollerat det AI skrev.</p>
+<hr />
+<h2>3 · Reflektion</h2>
+<p><em>Bara för VG · krav 7 · siktar du inte på VG hoppar du över den här delen</em></p>
+<ul><li>Vilka tekniska begränsningar påverkade designen? Vad i prototypen gick inte att bygga med HTML, CSS och JavaScript i webbläsaren, eller med det som kursen har tagit upp? Hur märkte du det?</li><li>Vad ändrade du från prototypen, och varför? Bygger du Kafé Hörnet jämför du med bilderna i mappen <code>design/</code>, i både dator- och mobilversion.</li><li>Vad valde du i stället, och vad betyder ändringen för den som använder sidan?</li></ul>
+<p>Lägg gärna in en bild på prototypen eller på bilden i <code>design/</code>, och en skärmbild av din sida bredvid, så att det går att jämföra.</p>
+<hr />
+<h2>Spara som PDF</h2>
+<ul><li><strong>Word på Mac:</strong> <strong>Arkiv → Spara som</strong>, välj <em>PDF</em> under <em>Filformat</em>.</li><li><strong>Word på Windows:</strong> <strong>Arkiv → Exportera → Skapa PDF/XPS</strong>.</li><li><strong>Google Dokument:</strong> <strong>Arkiv → Ladda ned → PDF-dokument (.pdf)</strong>.</li><li><strong>Pages:</strong> <strong>Arkiv → Exportera till → PDF</strong>.</li></ul>
+<p>Öppna PDF:en innan du lämnar in den och kontrollera att tabellen och bilderna kom med. Ge filen ett namn med ditt namn i, så att den inte heter <em>Dokument1</em>.</p>
+<p><strong>Lämna in</strong> torsdag 10/12 kl 16:00 i inlämningen <em>Projektarbete</em> i Learnpoint, tillsammans med länken till repot och länken till den publicerade sidan. Har du fått besked om förlängd tid gäller det beskedet.</p>
+      <footer>Frontend UX26 · STI · vecka 47–50</footer>
+    </main>
+    <script>
+const knappar=document.querySelectorAll('.valj button');
+function visa(niva){document.querySelectorAll('details[data-niva]').forEach(d=>{d.open = niva==='alla' ? true : (niva==='inga' ? false : d.dataset.niva===niva)});
+knappar.forEach(k=>k.classList.toggle('aktiv',k.dataset.niva===niva));try{localStorage.setItem('niva',niva)}catch(e){}}
+knappar.forEach(k=>k.addEventListener('click',()=>visa(k.dataset.niva)));
+let start='inga';try{start=localStorage.getItem('niva')||'inga'}catch(e){}if(knappar.length)visa(start);
+document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent='Kopiera';
+b.addEventListener('click',()=>{navigator.clipboard.writeText(p.querySelector('code').innerText).then(()=>{b.textContent='Kopierat';setTimeout(()=>b.textContent='Kopiera',1500)})});p.appendChild(b)});
+</script>
+  </body>
+</html>
