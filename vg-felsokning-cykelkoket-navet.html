@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>VG-felsökning · Cykelköket Navet – Frontend UX26</title>
+    <style>
+:root{--bg:#f6f4ef;--kort:#fff;--text:#1f2933;--dov:#5b6673;--linje:#d9d4c7;--ram:#2f5d8a;
+--gron:#1f7a4d;--gron-bg:#e3f4ea;--bla:#2f5d8a;--bla-bg:#e4eef8;--rod:#b23a3a;--rod-bg:#f9e5e5;--svart:#222;--svart-bg:#e8e8e8}
+*{box-sizing:border-box}body{margin:0;padding:24px 16px 64px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:var(--bg)}
+main{max-width:760px;margin:0 auto}h1{font-size:1.8rem;margin:0 0 4px}h2{font-size:1.35rem;margin:36px 0 8px;padding-top:12px;border-top:1px solid var(--linje)}h3{font-size:1.1rem;margin:20px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:26px}li{margin:4px 0}img{max-width:100%;height:auto;border:1px solid var(--linje);border-radius:8px;display:block;margin:8px 0 14px}
+img[src*="mobil"]{max-width:300px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;padding:1px 5px;border-radius:4px;background:#eeeae0}
+pre{position:relative;margin:8px 0 14px;padding:12px 14px;border-radius:8px;background:#1f2933;color:#f3f1ea;overflow:auto;font-size:.9rem;line-height:1.45}pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre button{position:absolute;top:6px;right:6px;font:inherit;font-size:.75rem;padding:3px 8px;border:1px solid #889;border-radius:6px;background:#2f3a46;color:#eee;cursor:pointer}pre button:hover{background:#3d4a58}
+blockquote{margin:0 0 12px;padding:8px 14px;border-left:4px solid var(--linje);background:var(--kort);border-radius:0 8px 8px 0;color:var(--dov)}
+table{border-collapse:collapse;margin:0 0 14px;width:100%}th,td{border:1px solid var(--linje);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--kort)}
+hr{border:0;border-top:1px solid var(--linje);margin:24px 0}
+details{margin:0 0 10px;border:1px solid var(--linje);border-radius:10px;background:var(--kort)}details>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;border-radius:10px}
+details>summary::-webkit-details-marker{display:none}details>summary::before{content:"▸";display:inline-block;width:1em;color:var(--dov)}details[open]>summary::before{content:"▾"}
+details>.inner{padding:4px 16px 8px;border-top:1px solid var(--linje)}
+details.gron>summary{background:var(--gron-bg);color:var(--gron)}details.bla>summary{background:var(--bla-bg);color:var(--bla)}details.rod>summary{background:var(--rod-bg);color:var(--rod)}details.svart>summary{background:var(--svart-bg);color:var(--svart)}
+.meta{color:var(--dov);margin:0 0 18px}.klar{padding:10px 14px;margin:14px 0 0;border-radius:8px;background:var(--kort);border:1px dashed var(--linje)}
+.valj{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;margin:0 0 18px;background:var(--kort);border:1px solid var(--linje);border-radius:10px}
+.valj span{color:var(--dov);margin-right:4px}.valj button{font:inherit;font-size:.9rem;padding:5px 12px;border:1px solid var(--linje);border-radius:999px;background:var(--bg);cursor:pointer}
+.valj button.aktiv{border-color:var(--ram);background:#eaf1f8;font-weight:600}
+nav.topp{font-size:.9rem;color:var(--dov);margin:0 0 14px}nav.topp a{color:var(--ram)}
+footer{margin-top:40px;color:var(--dov);font-size:.9rem;text-align:center}
+</style>
+  </head>
+  <body>
+    <main>
+      <nav class="topp"><a href="index.html">← Alla övningar</a></nav>
+<h1>VG-felsökning · Cykelköket Navet</h1>
+<p class="meta">Tisdag 8/12 kl 9.30–10.30 · Vecka 50 · Kursmål KOM5 · 60 minuter · individuellt · VG-krav 6 i projektet</p>
+<p><strong>Det här är VG-momentet <em>Felsökning på plats</em>.</strong> Du gör det själv, på din egen dator, i salen. Det är frivilligt: du behöver bara göra det om du siktar på VG. Alla får prova, och ett försök som inte når hela vägen påverkar inte ditt G.</p>
+<p><strong>Så går det till:</strong> Cykelköket Navet är en verkstad där man lagar sin cykel själv. Sidan har en mobilmeny, en knapp som visar verktygen och ett formulär för att boka ett mekställ, men ingenting fungerar som det ska. I <code>script.js</code> finns <strong>5 inplanterade fel</strong> av olika sorter. Du ska hitta och rätta felen, och förklara varje rättning skriftligt: <em>var</em> felet finns, <em>vad</em> som var fel och hur du rättade det, och <em>varför</em> det är fel. Det är samma tre saker som i buggjakterna.</p>
+<p><strong>För VG räcker fyra av de fem felen</strong>, om varje fel är rättat och förklaringen till det är utförlig. Sikta på alla fem.</p>
+<p><strong>Så här ska sidan se ut i mobilen när alla fel är rättade</strong>, efter ett klick på <em>Meny</em>, ett på <em>Visa verktygen</em> och en bokning som är rätt ifylld:</p>
+<img src="bilder/vg-felsokning-sa-ska-det-se-ut.png" alt="Cykelköket Navets sida i mobilbredd som den ska se ut: mörkblått sidhuvud med namnet Navet och en vit Meny-knapp, de tre länkarna Om verkstaden, Verktyg och Boka tid under varandra, en bild på en cykel, knappen Visa verktygen med en vit ruta om verktygen under, och formuläret ifyllt med Anna, anna@example.se och 2 timmar med en bekräftelse i en ruta under" />
+<p>När sidan just har laddats syns varken länkarna, verktygen, felmeddelandena eller bekräftelsen. I datorbredd finns ingen <em>Meny</em>-knapp: länkarna står på rad till höger om namnet.</p>
+<h2>Så här ska sidan bete sig när allt är rättat</h2>
+<p>Prova varje rad. Alla fel syns inte i Console, och den här tabellen är ditt sätt att hitta dem som inte gör det.</p>
+<table><thead><tr><th>Du gör så här</th><th>Det här ska hända</th></tr></thead><tbody><tr><td>Klickar på <em>Meny</em> i mobilbredd</td><td>Länkarna visas.</td></tr><tr><td>Klickar på <em>Meny</em> en gång till</td><td>Länkarna döljs igen.</td></tr><tr><td>Klickar på <em>Visa verktygen</em></td><td>Stycket om verktygen visas. Ett klick till döljer det.</td></tr><tr><td>Skickar formuläret tomt</td><td>Tre felmeddelanden visas, ett under varje fält. Ingen bekräftelse. Sidan laddas inte om.</td></tr><tr><td>Fyller i <em>Anna</em>, <em>anna@example.se</em> och <em>1</em></td><td>Inga felmeddelanden. Bekräftelsen visas: <em>Tack Anna! Du har bokat ett mekställ. Antal timmar: 1. Vi skickar en bekräftelse till anna@example.se.</em></td></tr><tr><td>Samma, men <em>2</em> eller <em>3</em> timmar</td><td>Bekräftelsen visas, med rätt antal timmar.</td></tr><tr><td>Samma, men <em>0</em> eller <em>4</em> timmar</td><td><em>Du kan boka en, två eller tre timmar.</em> Ingen bekräftelse.</td></tr><tr><td>Samma, men <em>anna.example.se</em> som e-post</td><td><em>Skriv en e-postadress med @.</em> Ingen bekräftelse.</td></tr><tr><td>Skickar formuläret tomt, fyller sedan i allt rätt och skickar igen, utan att ladda om sidan</td><td>Felmeddelandena försvinner och bekräftelsen visas.</td></tr></tbody></table>
+<p><strong>Du behöver:</strong> din dator med VS Code, Live Server och Chrome, och mappen <code>vg-felsokning</code>. Startfilerna ligger i Learnpoint, i den här kursdelen. De kommer klockan 9.30, när felsökningen börjar. Packa upp dem och öppna mappen i VS Code (<strong>File → Open Folder…</strong>, välj <code>vg-felsokning</code>).</p>
+<h2>Vad som räknas som ett fel</h2>
+<ul><li><strong>Ett fel är något som gör att sidan inte beter sig som tabellen säger.</strong> Kod som ser ovanlig ut men fungerar är inte ett fel.</li><li>Alla fem felen finns i <code>script.js</code>. <code>index.html</code>, <code>style.css</code> och bilden är felfria, och att läsa i dem kan hjälpa dig.</li><li><strong>Två av felen ger rött i Console. Tre syns bara på hur sidan beter sig.</strong></li><li>Bara de fem inplanterade felen räknas. Pekar du ut något som inte är ett fel räknas det blocket inte, men det drar inte ner resten.</li><li>Ändra bara det som behövs för att rätta felen. Skriv inte om koden på ett annat sätt.</li></ul>
+<h2>Regler</h2>
+<ul><li>Du arbetar själv och i tystnad. Inget samarbete, inga frågor till grannen och inga meddelanden.</li><li>Ingen AI-chatt, och ingen autocomplete som skriver kod åt dig (till exempel GitHub Copilot).</li><li>Du får använda Chrome med DevTools (Console, Elements, Sources och enhetsläget), HTML-validatorn och CSS-validatorn, kurssajten, och dina egna övningar och anteckningar.</li><li>Felsökningen börjar 9.30 prick och slutar 10.30. Kommer du senare får du den tid som är kvar.</li><li>Fastnar tekniken (Live Server startar inte, mappen går inte att packa upp): räck upp handen. Frågor om koden svarar jag inte på.</li></ul>
+<p><strong>Tips för att komma igång:</strong> Öppna sidan med Live Server, öppna Console och slå på enhetsläget med en mobil vald. Läs det röda: vad står det, i vilken fil, på vilken rad? Rätta, spara, och läs igen. Ett fel kan dölja ett annat. När det inte är rött längre: gå igenom tabellen ovan rad för rad, och titta i Elements på vad som händer och vad som inte händer.</p>
+<h2>Skriv ner och lämna in</h2>
+<p>I mappen <code>vg-felsokning</code> finns filen <code>svar.txt</code>. Öppna den i VS Code, bredvid <code>script.js</code>. Den har fem block, ett per fel:</p>
+<pre><code class="lang-">Fel 1
+Var:
+Vad:
+Varför:</code></pre>
+<p>Fyll i ett block för varje fel du rättar:</p>
+<ul><li><strong>Var:</strong> fil och rad.</li><li><strong>Vad:</strong> vad som var fel, och hur du rättade det.</li><li><strong>Varför:</strong> varför det är fel. Vad gör webbläsaren med den felaktiga koden, och varför löser din ändring det?</li></ul>
+<p>Felen får stå i vilken ordning du vill. Skriv ditt namn överst, och spara filen.</p>
+<p>Exempel på ett ifyllt block (ett fel som <em>inte</em> finns i filerna):</p>
+<pre><code class="lang-">Fel 1
+Var: script.js rad 4
+Vad: Det stod document.querySelectorr. Jag rättade stavningen till querySelector.
+Varför: Ett namn som inte finns ger fel i Console. Då stannar skriptet på den raden och resten körs inte.</code></pre>
+<p>Skriv med egna ord, och fyll i blocket direkt när du har rättat ett fel. Det är förklaringen som visar att du har förstått felet, inte bara hittat det. Ett block som bara säger vad du ändrade, till exempel <em>bytte x mot y, nu fungerar det</em>, räcker inte.</p>
+<p><strong>Lämna in</strong> i inlämningen <strong>VG-felsökning</strong> i Learnpoint senast kl 10.30. Du lämnar in två filer: din rättade <code>script.js</code> och din ifyllda <code>svar.txt</code>. Inlämningen ingår i de 60 minuterna, så börja lämna in i god tid. Går filerna inte att bifoga: klistra in innehållet i båda, först <code>svar.txt</code> och sedan <code>script.js</code>, i inlämningens textfält.</p>
+<p><strong>Hinner du inte alla fem?</strong> Lämna in det du har, med ett ifyllt block för varje fel du har rättat. Fyra rättade fel med utförliga förklaringar räcker för VG.</p>
+      <footer>Frontend UX26 · STI · vecka 47–50</footer>
+    </main>
+    <script>
+const knappar=document.querySelectorAll('.valj button');
+function visa(niva){document.querySelectorAll('details[data-niva]').forEach(d=>{d.open = niva==='alla' ? true : (niva==='inga' ? false : d.dataset.niva===niva)});
+knappar.forEach(k=>k.classList.toggle('aktiv',k.dataset.niva===niva));try{localStorage.setItem('niva',niva)}catch(e){}}
+knappar.forEach(k=>k.addEventListener('click',()=>visa(k.dataset.niva)));
+let start='inga';try{start=localStorage.getItem('niva')||'inga'}catch(e){}if(knappar.length)visa(start);
+document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent='Kopiera';
+b.addEventListener('click',()=>{navigator.clipboard.writeText(p.querySelector('code').innerText).then(()=>{b.textContent='Kopierat';setTimeout(()=>b.textContent='Kopiera',1500)})});p.appendChild(b)});
+</script>
+  </body>
+</html>
